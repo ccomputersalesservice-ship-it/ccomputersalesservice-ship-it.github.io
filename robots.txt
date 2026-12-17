@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://ccomputersalesservice-ship-it.github.io/sitemap.xml
