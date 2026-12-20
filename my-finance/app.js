@@ -5,7 +5,7 @@
 // Google Apps Script web app link (Sheet sathe jodan). Khali hoy to entry phone ma rahe ane pachhi jay.
 var API_URL = '';
 var SHEET_URL = 'https://docs.google.com/spreadsheets/d/1yorRW5YZv7xDfMbpS635-IOiC9t7wH3EF7wn0KCDbrQ/edit';
-var APP_VER = '1.1';
+var APP_VER = '1.2';
 
 var INCOME_CATS = ['Pagar / Salary', 'Dukan / Business', 'Vyaj / Interest', 'Bhadu / Rent', 'Bheti / Gift', 'Biju / Other'];
 var EXPENSE_CATS = ['Ghar Kharch / Household', 'Khavanu / Food', 'Kariyanu / Grocery', 'Petrol / Fuel', 'Bill / Light-Gas',
@@ -263,36 +263,37 @@ function rDash(d) {
 }
 
 // ---------- Add Entry ----------
-var form = { type: 'Expense', cat: '' };
+var form = { type: 'Expense', cat: '', acc: '' };
 function rAdd(d) {
   if (route.arg === 'Income' || route.arg === 'Expense') { if (form.type !== route.arg) form.cat = ''; form.type = route.arg; }
   var isIn = form.type === 'Income';
   var cats = isIn ? INCOME_CATS : EXPENSE_CATS;
-  var accOpts = d.accounts.map(function (a) { return '<option>' + esc(a.name) + '</option>'; }).join('');
   var h = head('Add Entry', 'Navi entry umero', 'dashboard');
   h += '<div class="seg"><button class="' + (isIn ? 'on in' : '') + '" data-type="Income">Aavak / Income</button><button class="' + (!isIn ? 'on ex' : '') + '" data-type="Expense">Kharch / Expense</button></div>';
   h += '<div class="field"><label>Rakam / Amount (₹)</label><input class="inp amt" id="fAmt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Rakam nakho"></div>';
   h += '<div class="field"><label>Tarikh / Date</label><input class="inp" id="fDate" type="date" value="' + today() + '"></div>';
   h += '<div class="field"><label>Prakar / Category</label><div class="chips">' + cats.map(function (c) {
     return '<button class="chip ' + (form.cat === c ? 'on ' + (isIn ? '' : 'ex') : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div></div>';
-  h += '<div class="field"><label>Khatu / Account</label><select class="inp" id="fAcc">' + accOpts + '</select></div>';
+  if (!form.acc || !d.accounts.some(function (a) { return a.name === form.acc; })) {
+    var last = lsGet('lastAcc_' + form.type, '');
+    form.acc = (last && d.accounts.some(function (a) { return a.name === last; })) ? last : (form.type === 'Expense' ? walletName(d) : (d.accounts[0] || {}).name);
+  }
+  h += '<div class="field"><label>Khatu / Account</label><div class="accpick">' + d.accounts.map(function (a) {
+    return '<button class="pk ' + (form.acc === a.name ? 'on ' + (isIn ? '' : 'ex') : '') + '" data-pickacc="' + esc(a.name) + '"><span class="pi">' + accIcon(a) + '</span>' + esc(a.name) + '</button>'; }).join('') + '</div></div>';
   h += '<div class="field"><label>Nondh / Notes</label><input class="inp" id="fNotes" type="text" placeholder="Jem ke: dudh, pagar, light bill"></div>';
   h += '<button class="save ' + (isIn ? '' : 'ex') + '" id="fSave">Save</button>';
   return h;
 }
 rAdd.after = function (d) {
-  var last = lsGet('lastAcc_' + form.type, '');
-  if (last && d.accounts.some(function (a) { return a.name === last; })) $('#fAcc').value = last;
-  else if (form.type === 'Expense') $('#fAcc').value = walletName(d);
   setTimeout(function () { var a = $('#fAmt'); if (a) a.focus(); }, 80);
 };
 function saveEntry() {
   var amt = Number($('#fAmt').value);
   if (!(amt > 0)) { toast('Rakam nakho'); $('#fAmt').focus(); return; }
   if (!form.cat) { toast('Category pasand karo'); return; }
-  var tx = { id: uid(), date: $('#fDate').value || today(), type: form.type, amount: amt, category: form.cat, account: $('#fAcc').value, toAccount: '', notes: $('#fNotes').value.trim() };
+  var tx = { id: uid(), date: $('#fDate').value || today(), type: form.type, amount: amt, category: form.cat, account: form.acc, toAccount: '', notes: $('#fNotes').value.trim() };
   lsSet('lastAcc_' + form.type, tx.account);
-  form.cat = '';
+  form.cat = ''; form.acc = '';
   location.hash = '#dashboard'; readHash();
   commit({ action: 'addTx', tx: tx });
 }
@@ -514,8 +515,13 @@ document.addEventListener('click', function (e) {
   var el = e.target.closest('button,[data-go]'); if (!el) return;
   var a = el.dataset;
   if (a.go) { go(a.go); return; }
-  if (a.add) { form.cat = ''; go('add', a.add); return; }
-  if (a.type) { if (form.type !== a.type) form.cat = ''; form.type = a.type; go('add', a.type); render(); return; }
+  if (a.add) { form.cat = ''; form.acc = ''; go('add', a.add); return; }
+  if (a.pickacc) {
+    form.acc = a.pickacc;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pickacc]'), function (c) { c.className = 'pk' + (c.dataset.pickacc === form.acc ? ' on' + (form.type === 'Expense' ? ' ex' : '') : ''); });
+    return;
+  }
+  if (a.type) { if (form.type !== a.type) { form.cat = ''; form.acc = ''; } form.type = a.type; go('add', a.type); render(); return; }
   if (a.cat) {
     form.cat = a.cat;
     Array.prototype.forEach.call(document.querySelectorAll('[data-cat]'), function (c) { c.className = 'chip' + (c.dataset.cat === form.cat ? ' on' + (form.type === 'Expense' ? ' ex' : '') : ''); });
@@ -595,7 +601,7 @@ boot();
 
 if ('serviceWorker' in navigator) {
   var hadSW = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.register('sw.js').catch(function () {});
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { if (r && r.update) r.update(); }).catch(function () {});
   var reloaded = !hadSW;
   navigator.serviceWorker.addEventListener('controllerchange', function () {
     if (reloaded || $('#sheet').classList.contains('show') || route.name === 'add') return;
