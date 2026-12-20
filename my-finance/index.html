@@ -40,7 +40,7 @@ button{cursor:pointer;border:0;background:none}
 .hero .big{font-size:34px;font-weight:800;margin:6px 0 2px;letter-spacing:-.5px}
 .hero .small{font-size:12px;opacity:.85}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.mini{background:var(--card);border-radius:18px;padding:12px 10px;box-shadow:var(--sh);text-align:left}
+.mini{background:var(--card);border-radius:18px;padding:12px 10px;box-shadow:var(--sh);text-align:left;display:flex;flex-direction:column;align-items:flex-start}
 .mini .lbl{font-size:11.5px;color:var(--t2);line-height:1.25}
 .mini .val{font-size:16px;font-weight:750;margin-top:5px}
 .mini .ic{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;margin-bottom:7px}
@@ -50,7 +50,7 @@ button{cursor:pointer;border:0;background:none}
 .sec h2{font-size:16px;margin:0;font-weight:750}
 .sec .lnk{font-size:13px;color:var(--g2);font-weight:650}
 .accs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.acc{background:var(--card);border-radius:20px;padding:13px 11px;box-shadow:var(--sh);text-align:left;width:100%}
+.acc{background:var(--card);border-radius:20px;padding:13px 11px;box-shadow:var(--sh);text-align:left;width:100%;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}
 .acc .nm{font-size:12.5px;color:var(--t2);font-weight:600;display:flex;align-items:center;gap:6px}
 .acc .val{font-size:16.5px;font-weight:780;margin-top:8px;word-break:break-all}
 .acc .note{font-size:11px;color:var(--g2);margin-top:3px;font-weight:600}
@@ -90,6 +90,10 @@ button{cursor:pointer;border:0;background:none}
 .inp{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:13px 14px;outline:none;font-size:16px;-webkit-appearance:none;appearance:none}
 .inp:focus{border-color:var(--g)}
 .amt{font-size:28px;font-weight:800;padding:14px 16px}
+.amt::placeholder{font-size:16px;font-weight:600;color:var(--t3)}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+.chartbox{max-width:440px;margin:0 auto}
 select.inp{background-image:linear-gradient(45deg,transparent 50%,var(--t2) 50%),linear-gradient(135deg,var(--t2) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600;color:var(--t2)}

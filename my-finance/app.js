@@ -138,6 +138,10 @@ function flush() {
 
 // Save one change: show loading, send, then show result.
 function commit(op, okMsg) {
+  if (op.action === 'deleteTx' && state.queue.some(function (o) { return o.action === 'addTx' && o.tx.id === op.id; })) {
+    state.queue = state.queue.filter(function (o) { return !(o.action === 'addTx' && o.tx.id === op.id); });
+    lsSet('queue', state.queue); render(); toast(okMsg || 'Delete thai gayu ✓'); return Promise.resolve(true);
+  }
   op.opId = uid();
   state.queue.push(op); lsSet('queue', state.queue);
   render();
@@ -254,7 +258,7 @@ function rAdd(d) {
   var accOpts = d.accounts.map(function (a) { return '<option>' + esc(a.name) + '</option>'; }).join('');
   var h = head('Add Entry', 'Navi entry umero', 'dashboard');
   h += '<div class="seg"><button class="' + (isIn ? 'on in' : '') + '" data-type="Income">Aavak / Income</button><button class="' + (!isIn ? 'on ex' : '') + '" data-type="Expense">Kharch / Expense</button></div>';
-  h += '<div class="field"><label>Rakam / Amount (₹)</label><input class="inp amt" id="fAmt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></div>';
+  h += '<div class="field"><label>Rakam / Amount (₹)</label><input class="inp amt" id="fAmt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Rakam nakho"></div>';
   h += '<div class="field"><label>Tarikh / Date</label><input class="inp" id="fDate" type="date" value="' + today() + '"></div>';
   h += '<div class="field"><label>Prakar / Category</label><div class="chips">' + cats.map(function (c) {
     return '<button class="chip ' + (form.cat === c ? 'on ' + (isIn ? '' : 'ex') : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div></div>';
@@ -300,7 +304,7 @@ function accSheet(d, name) {
   openSheet('<div class="grab"></div><h3>' + (name ? 'Khatu badlo' : 'Navu khatu') + '</h3>' +
     '<div class="field"><label>Naam / Name</label><input class="inp" id="aName" value="' + esc(a.name) + '" placeholder="Jem ke: HDFC Bank"></div>' +
     '<div class="field"><label>Prakar / Type</label><select class="inp" id="aType"><option' + (a.type !== 'Wallet' ? ' selected' : '') + '>Bank</option><option' + (a.type === 'Wallet' ? ' selected' : '') + '>Wallet</option></select></div>' +
-    '<div class="field"><label>Shuruaat ni rakam / Opening (₹)</label><input class="inp" id="aOpen" type="number" inputmode="decimal" value="' + esc(a.opening) + '" placeholder="0"></div>' +
+    '<div class="field"><label>Shuruaat ni rakam / Opening (₹)</label><input class="inp" id="aOpen" type="number" inputmode="decimal" value="' + esc(a.opening) + '" placeholder="Rakam nakho"></div>' +
     '<button class="save" id="aSave">Save</button>');
   $('#aSave').onclick = function () {
     var nm = $('#aName').value.trim();
@@ -323,7 +327,7 @@ function rWallet(d) {
     '<button class="wbtn ' + (mode === 'withdraw' ? 'on' : '') + '" data-wmode="withdraw"><div class="ic bg-ex">' + IC.minus + '</div>Withdraw<small>Paisa kadho</small></button>' +
     '<button class="wbtn ' + (mode === 'transfer' ? 'on' : '') + '" data-wmode="transfer"><div class="ic bg-sv">' + IC.swap + '</div>Transfer<small>Feravo</small></button></div>';
   h += '<div class="card" style="margin-top:14px">';
-  h += '<div class="field" style="margin-top:0"><label>Rakam / Amount (₹)</label><input class="inp amt" id="wAmt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></div>';
+  h += '<div class="field" style="margin-top:0"><label>Rakam / Amount (₹)</label><input class="inp amt" id="wAmt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Rakam nakho"></div>';
   var opt = function (arr) { return arr.map(function (x) { return '<option value="' + esc(x[0]) + '">' + esc(x[1]) + '</option>'; }).join(''); };
   if (mode === 'add') {
     h += '<div class="field"><label>Kyathi aavya? / From</label><select class="inp" id="wFrom">' + opt([['__in', 'Bahar thi (Aavak / Income)']].concat(banks.map(function (a) { return [a.name, a.name + ' mathi upadya']; }))) + '</select></div>';
@@ -403,8 +407,8 @@ function goalSheet(d, id) {
   var g = d.goals.filter(function (x) { return x.id === id; })[0] || { id: '', name: '', target: '', saved: '', date: '' };
   openSheet('<div class="grab"></div><h3>' + (id ? 'Goal badlo' : 'Navu Goal') + '</h3>' +
     '<div class="field"><label>Goal nu naam / Name</label><input class="inp" id="gName" value="' + esc(g.name) + '" placeholder="Jem ke: Makan"></div>' +
-    '<div class="field"><label>Lakshya rakam / Target (₹)</label><input class="inp" id="gTarget" type="number" inputmode="decimal" value="' + esc(g.target) + '" placeholder="0"></div>' +
-    '<div class="field"><label>Atyar sudhi bhega / Saved (₹)</label><input class="inp" id="gSaved" type="number" inputmode="decimal" value="' + esc(g.saved) + '" placeholder="0"></div>' +
+    '<div class="field"><label>Lakshya rakam / Target (₹)</label><input class="inp" id="gTarget" type="number" inputmode="decimal" value="' + esc(g.target) + '" placeholder="Rakam nakho"></div>' +
+    '<div class="field"><label>Atyar sudhi bhega / Saved (₹)</label><input class="inp" id="gSaved" type="number" inputmode="decimal" value="' + esc(g.saved) + '" placeholder="Rakam nakho"></div>' +
     '<div class="field"><label>Kyare sudhi / Target Date</label><input class="inp" id="gDate" type="date" value="' + esc(g.date) + '"></div>' +
     '<button class="save" id="gSave">Save</button>');
   $('#gSave').onclick = function () {
@@ -418,7 +422,7 @@ function goalSheet(d, id) {
 function goalAddSheet(d, id) {
   var g = d.goals.filter(function (x) { return x.id === id; })[0]; if (!g) return;
   openSheet('<div class="grab"></div><h3>' + esc(g.name) + ' ma paisa umero</h3><div class="muted">Atyare bhega: ' + money(g.saved) + '</div>' +
-    '<div class="field"><label>Rakam / Amount (₹)</label><input class="inp amt" id="gaAmt" type="number" inputmode="decimal" placeholder="0"></div><button class="save" id="gaSave">Save</button>');
+    '<div class="field"><label>Rakam / Amount (₹)</label><input class="inp amt" id="gaAmt" type="number" inputmode="decimal" placeholder="Rakam nakho"></div><button class="save" id="gaSave">Save</button>');
   setTimeout(function () { $('#gaAmt').focus(); }, 80);
   $('#gaSave').onclick = function () {
     var a = Number($('#gaAmt').value); if (!(a > 0)) { toast('Rakam nakho'); return; }
@@ -447,8 +451,8 @@ function bars(d, endMonth) {
     s += '<rect x="' + (x + 2) + '" y="' + (H - 22 - he) + '" width="' + bw + '" height="' + Math.max(he, 1.5) + '" rx="5" fill="#E5484D"/>';
     s += '<text x="' + x + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11" fill="#5B6E62">' + MONTHS[Number(months[i].split('-')[1]) - 1] + '</text>';
   });
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="display:block">' + '<line x1="0" x2="' + W + '" y1="' + (H - 22) + '" y2="' + (H - 22) + '" stroke="#E4EFE8"/>' + s + '</svg>' +
-    '<div class="legend" style="grid-template-columns:1fr 1fr"><div><i style="background:#22A55B"></i><span>Aavak / Income</span></div><div><i style="background:#E5484D"></i><span>Kharch / Expense</span></div></div>';
+  return '<div class="chartbox"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="display:block">' + '<line x1="0" x2="' + W + '" y1="' + (H - 22) + '" y2="' + (H - 22) + '" stroke="#E4EFE8"/>' + s + '</svg>' +
+    '<div class="legend" style="grid-template-columns:1fr 1fr"><div><i style="background:#22A55B"></i><span>Aavak / Income</span></div><div><i style="background:#E5484D"></i><span>Kharch / Expense</span></div></div></div>';
 }
 function rReports(d) {
   var mk = ui.repMonth, kind = ui.repKind, m = monthTotals(d, mk);
@@ -577,8 +581,9 @@ document.addEventListener('visibilitychange', function () { if (document.visibil
 boot();
 
 if ('serviceWorker' in navigator) {
+  var hadSW = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js').catch(function () {});
-  var reloaded = false;
+  var reloaded = !hadSW;
   navigator.serviceWorker.addEventListener('controllerchange', function () {
     if (reloaded || $('#sheet').classList.contains('show') || route.name === 'add') return;
     reloaded = true; location.reload();
