@@ -5,7 +5,7 @@
 // Google Apps Script web app link (Sheet sathe jodan). Khali hoy to entry phone ma rahe ane pachhi jay.
 var API_URL = '';
 var SHEET_URL = 'https://docs.google.com/spreadsheets/d/1yorRW5YZv7xDfMbpS635-IOiC9t7wH3EF7wn0KCDbrQ/edit';
-var APP_VER = '1.0';
+var APP_VER = '1.1';
 
 var INCOME_CATS = ['Pagar / Salary', 'Dukan / Business', 'Vyaj / Interest', 'Bhadu / Rent', 'Bheti / Gift', 'Biju / Other'];
 var EXPENSE_CATS = ['Ghar Kharch / Household', 'Khavanu / Food', 'Kariyanu / Grocery', 'Petrol / Fuel', 'Bill / Light-Gas',
@@ -13,10 +13,12 @@ var EXPENSE_CATS = ['Ghar Kharch / Household', 'Khavanu / Food', 'Kariyanu / Gro
   'EMI / Loan', 'Bachat / Savings', 'Biju / Other'];
 var COLORS = ['#22A55B', '#E5484D', '#3466D6', '#F2A93B', '#8B5CF6', '#14B8A6', '#EC4899', '#64748B', '#84CC16', '#F97316', '#0EA5E9', '#A16207', '#DB2777', '#475569'];
 var DEFAULT_ACCOUNTS = [
-  { name: 'Bank 1', type: 'Bank', opening: '', order: 1 },
-  { name: 'Bank 2', type: 'Bank', opening: '', order: 2 },
-  { name: 'Wallet', type: 'Wallet', opening: 2330, order: 3 }
+  { name: 'HDFC Bank', type: 'Bank', opening: '', order: 1 },
+  { name: 'IDBI Bank', type: 'Bank', opening: '', order: 2 },
+  { name: 'Wallet', type: 'Wallet', opening: 2330, order: 3 },
+  { name: 'Cash in Shop', type: 'Cash', opening: '', order: 4 }
 ];
+var OLD_NAMES = { 'Bank 1': 'HDFC Bank', 'Bank 2': 'IDBI Bank' };
 
 // ---------- storage ----------
 var LS = window.localStorage;
@@ -30,6 +32,15 @@ var state = {
   online: false,
   syncing: false
 };
+// Juna naam (Bank 1 / Bank 2) vali phone ma padeli entry nava naam par
+(function migrate() {
+  if (lsGet('accVer', 0) >= 2) return;
+  var hasServer = !!LS.getItem('mf_data');
+  if (!hasServer) state.data.accounts = DEFAULT_ACCOUNTS.slice();
+  state.queue.forEach(function (op) { if (op.tx) { if (OLD_NAMES[op.tx.account]) op.tx.account = OLD_NAMES[op.tx.account]; if (OLD_NAMES[op.tx.toAccount]) op.tx.toAccount = OLD_NAMES[op.tx.toAccount]; } });
+  ['Income', 'Expense'].forEach(function (k) { var v = lsGet('lastAcc_' + k, ''); if (OLD_NAMES[v]) lsSet('lastAcc_' + k, OLD_NAMES[v]); });
+  lsSet('queue', state.queue); lsSet('accVer', 2);
+})();
 function api() { return lsGet('api', '') || API_URL; }
 
 // ---------- helpers ----------
@@ -92,6 +103,7 @@ function monthTotals(d, mk) {
   d.transactions.forEach(function (t) { if (monthKey(t.date) !== mk) return; if (t.type === 'Income') inc += Number(t.amount) || 0; if (t.type === 'Expense') exp += Number(t.amount) || 0; });
   return { inc: inc, exp: exp, save: inc - exp };
 }
+function accIcon(a) { return a.type === 'Wallet' ? IC.wallet : a.type === 'Cash' ? IC.cash : IC.bank; }
 function walletName(d) { var w = d.accounts.filter(function (a) { return a.type === 'Wallet'; })[0]; return w ? w.name : 'Wallet'; }
 
 // ---------- server ----------
@@ -163,6 +175,7 @@ var IC = {
   down: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>',
   save: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M21 12h-6a2 2 0 0 0 0 4h6v-4z"/></svg>',
   bank: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18L12 4 3 10zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg>',
+  cash: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/></svg>',
   wallet: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M16 13h2M2 10h20"/></svg>',
   back: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
   next: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
@@ -227,7 +240,7 @@ function rDash(d) {
   var greet = hr < 12 ? 'Good Morning' : hr < 17 ? 'Good Afternoon' : 'Good Evening';
   var h = '<div class="top"><div><h1>My Finance</h1><div class="sub">' + greet + ', Yogesh</div></div><div class="sync" id="syncPill"></div></div>';
   if (!api()) h += '<div class="banner">Google Sheet hju jodayeli nathi. Entry phone ma save thase ane jodaya pachhi Sheet ma jase.</div>';
-  h += '<div class="hero"><div class="lbl">Kul Paisa / Total Balance</div><div class="big">' + money(total) + '</div><div class="small">Bank + Wallet badhu bhegu</div></div>';
+  h += '<div class="hero"><div class="lbl">Kul Paisa / Total Balance</div><div class="big">' + money(total) + '</div><div class="small">Bank + Wallet + Dukan nu cash badhu bhegu</div></div>';
   h += '<div class="grid3">' +
     '<div class="mini"><div class="ic bg-in">' + IC.down + '</div><div class="lbl">Aavak<br>Income</div><div class="val in">' + money(m.inc) + '</div></div>' +
     '<div class="mini"><div class="ic bg-ex">' + IC.up + '</div><div class="lbl">Kharch<br>Expense</div><div class="val ex">' + money(m.exp) + '</div></div>' +
@@ -236,9 +249,9 @@ function rDash(d) {
   h += '<div class="btns"><button class="bigbtn g" data-add="Income">' + IC.plus + '<span>Add Income<small>Aavak umero</small></span></button>' +
     '<button class="bigbtn r" data-add="Expense">' + IC.minus + '<span>Add Expense<small>Kharch umero</small></span></button></div>';
   h += '<div class="sec"><h2>Mara Khata / My Accounts</h2><button class="lnk" data-go="accounts">Badha</button></div><div class="accs">';
-  d.accounts.slice(0, 6).forEach(function (a) {
+  d.accounts.slice(0, 8).forEach(function (a) {
     var isW = a.type === 'Wallet';
-    h += '<button class="acc" data-go="' + (isW ? 'wallet' : 'accounts') + '"><div class="aic">' + (isW ? IC.wallet : IC.bank) + '</div><div class="nm">' + esc(a.name) + '</div><div class="val">' + money(b[a.name]) + '</div>' +
+    h += '<button class="acc" data-go="' + (isW ? 'wallet' : 'accounts') + '"><div class="aic">' + accIcon(a) + '</div><div class="nm">' + esc(a.name) + '</div><div class="val">' + money(b[a.name]) + '</div>' +
       (isW ? '<div class="note">Wallet ma padela che</div>' : '') + '</button>';
   });
   h += '</div>';
@@ -291,8 +304,8 @@ function rAccounts(d) {
   h += '<div class="list">';
   d.accounts.forEach(function (a) {
     var isW = a.type === 'Wallet';
-    h += '<div class="row"><div style="display:flex;gap:12px;align-items:center"><div class="aic" style="width:40px;height:40px;border-radius:14px;background:var(--gl);color:var(--g2);display:grid;place-items:center">' + (isW ? IC.wallet : IC.bank) + '</div>' +
-      '<div class="k">' + esc(a.name) + '<small>' + (isW ? 'Wallet ma padela che' : 'Bank khatu') + '</small></div></div>' +
+    h += '<div class="row"><div style="display:flex;gap:12px;align-items:center"><div class="aic" style="width:40px;height:40px;border-radius:14px;background:var(--gl);color:var(--g2);display:grid;place-items:center">' + accIcon(a) + '</div>' +
+      '<div class="k">' + esc(a.name) + '<small>' + (isW ? 'Wallet ma padela che' : a.type === 'Cash' ? 'Dukan nu cash' : 'Bank khatu') + '</small></div></div>' +
       '<div style="text-align:right"><div style="font-weight:800;font-size:16px">' + money(b[a.name]) + '</div><button class="sbtn gr" style="margin-top:6px" data-editacc="' + esc(a.name) + '">Badlo</button></div></div>';
   });
   h += '</div><button class="save" data-newacc="1">+ Navu Khatu / Add Account</button>';
@@ -303,7 +316,7 @@ function accSheet(d, name) {
   var a = d.accounts.filter(function (x) { return x.name === name; })[0] || { name: '', type: 'Bank', opening: '' };
   openSheet('<div class="grab"></div><h3>' + (name ? 'Khatu badlo' : 'Navu khatu') + '</h3>' +
     '<div class="field"><label>Naam / Name</label><input class="inp" id="aName" value="' + esc(a.name) + '" placeholder="Jem ke: HDFC Bank"></div>' +
-    '<div class="field"><label>Prakar / Type</label><select class="inp" id="aType"><option' + (a.type !== 'Wallet' ? ' selected' : '') + '>Bank</option><option' + (a.type === 'Wallet' ? ' selected' : '') + '>Wallet</option></select></div>' +
+    '<div class="field"><label>Prakar / Type</label><select class="inp" id="aType"><option' + (a.type === 'Bank' || !a.type ? ' selected' : '') + '>Bank</option><option' + (a.type === 'Wallet' ? ' selected' : '') + '>Wallet</option><option' + (a.type === 'Cash' ? ' selected' : '') + '>Cash</option></select></div>' +
     '<div class="field"><label>Shuruaat ni rakam / Opening (₹)</label><input class="inp" id="aOpen" type="number" inputmode="decimal" value="' + esc(a.opening) + '" placeholder="Rakam nakho"></div>' +
     '<button class="save" id="aSave">Save</button>');
   $('#aSave').onclick = function () {
@@ -476,7 +489,7 @@ function rSettings(d) {
   h += '<div class="list">' +
     '<div class="row"><div class="k">Google Sheet<small>Badho data aa Sheet ma save thay che</small></div><a class="pill" href="' + SHEET_URL + '" target="_blank" rel="noopener">Kholo</a></div>' +
     '<div class="row"><div class="k">Sync<small id="syncInfo">' + (state.queue.length ? state.queue.length + ' entry Sheet ma javani baki' : (api() ? 'Badhi entry Sheet ma che' : 'Sheet hju jodayeli nathi')) + '</small></div><button class="pill" data-sync="1">Hamna Sync</button></div>' +
-    '<div class="row"><div class="k">My Accounts<small>Bank 1, Bank 2, Wallet</small></div><button class="pill" data-go="accounts">Kholo</button></div>' +
+    '<div class="row"><div class="k">My Accounts<small>HDFC Bank, IDBI Bank, Wallet, Cash in Shop</small></div><button class="pill" data-go="accounts">Kholo</button></div>' +
     '<div class="row"><div class="k">My Wallet<small>Add Cash, Withdraw, Transfer</small></div><button class="pill" data-go="wallet">Kholo</button></div>' +
     '<div class="row"><div class="k">Aa phone par Lock<small>Farithi kholta PIN puchhse</small></div><button class="pill r" data-lockme="1">Lock karo</button></div>' +
     '</div>';
