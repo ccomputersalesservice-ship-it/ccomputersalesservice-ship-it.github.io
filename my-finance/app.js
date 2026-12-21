@@ -5,7 +5,7 @@
 // Google Apps Script web app link (Sheet sathe jodan). Khali hoy to entry phone ma rahe ane pachhi jay.
 var API_URL = 'https://script.google.com/macros/s/AKfycbzqw00D40Et0uN9ORRjGdlm79i7WeN-8iiYXfB-kG83vDATZU9Co43LSdZy_-PQaUg8dw/exec';
 var SHEET_URL = 'https://docs.google.com/spreadsheets/d/1yorRW5YZv7xDfMbpS635-IOiC9t7wH3EF7wn0KCDbrQ/edit';
-var APP_VER = '1.4';
+var APP_VER = '1.5';
 
 var INCOME_CATS = ['Pagar / Salary', 'Dukan / Business', 'Vyaj / Interest', 'Bhadu / Rent', 'Bheti / Gift', 'Biju / Other'];
 var EXPENSE_CATS = ['Ghar Kharch / Household', 'Khavanu / Food', 'Kariyanu / Grocery', 'Petrol / Fuel', 'Bill / Light-Gas',
@@ -159,27 +159,9 @@ function commit(op, okMsg) {
   op.opId = uid();
   state.queue.push(op); lsSet('queue', state.queue);
   render();
-  if (!api() || !state.pin) {
-    toast('Phone ma save thayu. Sheet sathe jodaya pachhi tya jashe.');
-    return Promise.resolve(true);
-  }
-  if (!netOK()) {
-    toast('Net nathi. Entry phone ma save thai, net aavta j Sheet ma jashe.');
-    return Promise.resolve(true);
-  }
-  loading(true, 'Save thai rahyu che...');
-  var done = false;
-  var slow = setTimeout(function () {
-    if (done) return; done = true; loading(false);
-    toast('Net dhimu che. Entry phone ma save che, pachhal thi Sheet ma jashe.');
-  }, 8000);
-  return flush().then(function (ok) {
-    clearTimeout(slow);
-    if (done) { if (ok) toast(okMsg || 'Sheet ma save thai gayu ✓'); return true; }
-    done = true; loading(false);
-    toast(ok ? (okMsg || 'Save thai gayu ✓') : 'Net nathi. Entry phone ma save che, net aavta Sheet ma jashe.');
-    return true;
-  });
+  // Fakt phone ma save. Sheet ma tyare j jay jyare Sync dabavo.
+  toast((okMsg || 'Phone ma save thayu ✓') + ' Sheet mate Sync dabavo.');
+  return Promise.resolve(true);
 }
 
 // ---------- icons ----------
@@ -222,11 +204,9 @@ function render() {
 function updateSync() {
   var el = $('#syncPill'); if (!el) return;
   var n = state.queue.length, txt, cls;
-  if (!netOK()) { txt = 'Offline' + (n ? ' · ' + n + ' entry baki' : ''); cls = 'off'; }
-  else if (!api()) { txt = 'Sheet jodvani baki'; cls = 'off'; }
-  else if (n) { txt = n + ' entry baki'; cls = 'wait'; }
-  else if (state.online) { txt = 'Sheet ma save'; cls = ''; }
-  else { txt = 'Offline'; cls = 'off'; }
+  if (!api()) { txt = 'Sheet jodvani baki'; cls = 'off'; }
+  else if (n) { txt = 'Sync · ' + n + ' baki'; cls = 'wait'; }
+  else { txt = 'Sync · badhu Sheet ma'; cls = ''; }
   el.innerHTML = '<span class="dot ' + cls + '"></span>' + txt;
 }
 function head(title, gj, backTo) {
@@ -252,9 +232,8 @@ function rDash(d) {
   d.accounts.forEach(function (a) { total += b[a.name] || 0; });
   var hr = new Date().getHours();
   var greet = hr < 12 ? 'Good Morning' : hr < 17 ? 'Good Afternoon' : 'Good Evening';
-  var h = '<div class="top"><div><h1>My Finance</h1><div class="sub">' + greet + ', Yogesh</div></div><div class="sync" id="syncPill"></div></div>';
-  if (!netOK()) h += '<div class="banner">Net nathi. App chalu che, entry phone ma save thase ane net aavta j Sheet ma jashe.</div>';
-  else if (!api()) h += '<div class="banner">Google Sheet hju jodayeli nathi. Entry phone ma save thase ane jodaya pachhi Sheet ma jase.</div>';
+  var h = '<div class="top"><div><h1>My Finance</h1><div class="sub">' + greet + ', Yogesh</div></div><button class="sync" id="syncPill" data-sync="1"></button></div>';
+  if (!api()) h += '<div class="banner">Google Sheet hju jodayeli nathi. Entry phone ma save thase ane jodaya pachhi Sheet ma jase.</div>';
   h += '<div class="hero"><div class="lbl">Kul Paisa / Total Balance</div><div class="big">' + money(total) + '</div><div class="small">Bank + Wallet + Dukan nu cash badhu bhegu</div></div>';
   h += '<div class="grid3">' +
     '<div class="mini"><div class="ic bg-in">' + IC.down + '</div><div class="lbl">Aavak<br>Income</div><div class="val in">' + money(m.inc) + '</div></div>' +
@@ -504,7 +483,7 @@ function rSettings(d) {
   var h = head('Settings', 'Setting');
   h += '<div class="list">' +
     '<div class="row"><div class="k">Google Sheet<small>Badho data aa Sheet ma save thay che</small></div><a class="pill" href="' + SHEET_URL + '" target="_blank" rel="noopener">Kholo</a></div>' +
-    '<div class="row"><div class="k">Sync<small id="syncInfo">' + (state.queue.length ? state.queue.length + ' entry Sheet ma javani baki' : (api() ? 'Badhi entry Sheet ma che' : 'Sheet hju jodayeli nathi')) + '</small></div><button class="pill" data-sync="1">Hamna Sync</button></div>' +
+    '<div class="row"><div class="k">Sync / Sheet ma moklo<small id="syncInfo">' + (state.queue.length ? state.queue.length + ' entry Sheet ma javani baki' : (api() ? 'Badhi entry Sheet ma che' : 'Sheet hju jodayeli nathi')) + '</small></div><button class="pill" data-sync="1">Hamna Sync</button></div>' +
     '<div class="row"><div class="k">My Accounts<small>HDFC Bank, IDBI Bank, Wallet, Cash in Shop</small></div><button class="pill" data-go="accounts">Kholo</button></div>' +
     '<div class="row"><div class="k">My Wallet<small>Add Cash, Withdraw, Transfer</small></div><button class="pill" data-go="wallet">Kholo</button></div>' +
     '<div class="row"><div class="k">Aa phone par Lock<small>Farithi kholta PIN puchhse</small></div><button class="pill r" data-lockme="1">Lock karo</button></div>' +
@@ -555,7 +534,7 @@ document.addEventListener('click', function (e) {
   if (a.gdel) { var gid = a.gdel; confirmBox('Aa goal delete karvu che?', 'Delete', function () { commit({ action: 'deleteGoal', id: gid }, 'Delete thai gayu ✓'); }); return; }
   if (a.rm) { ui.repMonth = addMonth(ui.repMonth, Number(a.rm)); render(); return; }
   if (a.rk) { ui.repKind = a.rk; render(); return; }
-  if (a.sync) { loading(true, 'Sync thai rahyu che...'); flush().then(function (ok) { loading(false); toast(ok ? 'Badhu Sheet ma save che ✓' : (api() ? 'Internet nathi. Pachhi try karo.' : 'Sheet hju jodayeli nathi')); }); return; }
+  if (a.sync) { doSync(); return; }
   if (a.lockme) { state.pin = ''; lsSet('pin', ''); showLock('PIN'); return; }
   if (a.saveapi) { var v = $('#apiInp').value.trim(); if (v && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v)) { toast('Link sacho nathi'); return; } lsSet('api', v); toast('Link save thai gayu'); boot(); return; }
 });
@@ -590,7 +569,7 @@ function pinSubmit() {
       state.pin = p; lsSet('pin', p); state.pinTried = false;
       gotData(j); setOnline(true);
       $('#lock').classList.remove('show');
-      if (state.queue.length) flush(); else render();
+      render();
       toast(lockMode === 'NEW' ? 'PIN bani gayo ✓' : 'Swagat che ✓');
     } else if (j && j.error === 'NOPIN') { showLock('NOPIN'); }
     else { state.pinTried = true; showLock('PIN'); }
@@ -599,23 +578,31 @@ function pinSubmit() {
 $('#pinBtn').addEventListener('click', pinSubmit);
 $('#pinInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') pinSubmit(); });
 
+function doSync() {
+  if (!api()) { toast('Sheet hju jodayeli nathi'); return; }
+  if (!state.pin) { boot(true); return; }
+  if (!netOK()) { toast('Net nathi. Net aave tyare Sync dabavo.'); return; }
+  var n = state.queue.length;
+  loading(true, 'Sheet ma jai rahyu che...');
+  flush().then(function (ok) {
+    loading(false);
+    toast(ok ? (n ? n + ' entry Sheet ma gai ✓' : 'Badhu Sheet ma che ✓') : 'Net nathi ke dhimu che. Entry phone ma che, pachhi Sync dabavo.');
+  });
+}
 // ---------- start ----------
-function boot() {
+function boot(force) {
   readHash(); render();
   if (!api()) return;
-  if (!state.pin) {
+  if (!state.pin && (force || !lsGet('pinAsked', false))) {
+    lsSet('pinAsked', true);
     fetch(api(), { method: 'POST', body: JSON.stringify({ action: 'status' }), redirect: 'follow' }).then(function (r) { return r.json(); })
       .then(function (j) { showLock(j && j.pinSet ? 'PIN' : 'NOPIN'); }).catch(function () { setOnline(false); });
     return;
   }
-  flush();
 }
-window.addEventListener('online', function () { render(); flush(); });
+window.addEventListener('online', function () { render(); });
 window.addEventListener('offline', function () { setOnline(false); render(); });
-// Net aave tyare baki entry aapo aap Sheet ma moklo
-setInterval(function () { if (state.queue.length && netOK() && api() && state.pin && !state.syncing) flush(); }, 30000);
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
-document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && api() && state.pin) flush(); });
 boot();
 
 if ('serviceWorker' in navigator) {
