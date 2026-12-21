@@ -1,5 +1,5 @@
 /* My Finance service worker - app jaldi khule ane internet vagar pan khule */
-var CACHE = 'myfinance-v5';
+var CACHE = 'myfinance-v6';
 var SHELL = ['./', './index.html', './app.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL.map(function (u) { return new Request(u, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); }));

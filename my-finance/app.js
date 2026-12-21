@@ -3,9 +3,9 @@
 'use strict';
 
 // Google Apps Script web app link (Sheet sathe jodan). Khali hoy to entry phone ma rahe ane pachhi jay.
-var API_URL = '';
+var API_URL = 'https://script.google.com/macros/s/AKfycbzqw00D40Et0uN9ORRjGdlm79i7WeN-8iiYXfB-kG83vDATZU9Co43LSdZy_-PQaUg8dw/exec';
 var SHEET_URL = 'https://docs.google.com/spreadsheets/d/1yorRW5YZv7xDfMbpS635-IOiC9t7wH3EF7wn0KCDbrQ/edit';
-var APP_VER = '1.3';
+var APP_VER = '1.4';
 
 var INCOME_CATS = ['Pagar / Salary', 'Dukan / Business', 'Vyaj / Interest', 'Bhadu / Rent', 'Bheti / Gift', 'Biju / Other'];
 var EXPENSE_CATS = ['Ghar Kharch / Household', 'Khavanu / Food', 'Kariyanu / Grocery', 'Petrol / Fuel', 'Bill / Light-Gas',
