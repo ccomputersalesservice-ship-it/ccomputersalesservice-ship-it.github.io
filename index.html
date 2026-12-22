@@ -49,7 +49,6 @@ section{padding:84px 0}
 .topbar .tb-short{display:none}
 @media (max-width:820px){.topbar .tb-short{display:inline}}
 .topbar svg{width:14px;height:14px}
-.demo-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:2px 10px;border-radius:999px;font-weight:800;letter-spacing:.12em;font-size:11px;color:#fff}
 .nav-holder{position:sticky;top:12px;z-index:60}
 nav.main{background:#fff;color:var(--ink);border-radius:999px;padding:9px 10px 9px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 16px 40px rgba(3,10,40,.35)}
 .logo{display:flex;align-items:center;gap:10px;flex:none;min-height:44px}
@@ -213,6 +212,11 @@ nav.main{background:#fff;color:var(--ink);border-radius:999px;padding:9px 10px 9
 .m5-body .brand{color:var(--blue);font-size:11.5px;font-weight:800;letter-spacing:.18em}
 .m5-body h3{margin:0;font-size:clamp(27px,3.4vw,40px);line-height:1.15;letter-spacing:-.025em}
 .m5-model{margin:0;color:var(--muted);font-weight:700;font-size:14.5px}
+.m5-price-strip{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(92deg,#e9f7ee,#eaf2ff);border:1.5px solid #bfe6cc;border-radius:16px;padding:14px 18px}
+.m5-price-strip .price-label{color:#0d7a3a;font-size:12px}
+.m5-price-strip .amt{font-size:clamp(32px,4vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.05;color:var(--navy)}
+.m5-price-strip .amt small{font-size:14px;font-weight:800;color:var(--green)}
+.m5-price-strip .btn{min-height:48px}
 .m5-desc{margin:0;color:#43536e;line-height:1.65;font-size:16px}
 .m5-foot{margin-top:auto;padding-top:10px}
 .m5-price{font-size:clamp(42px,5vw,58px);font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--navy);margin:0 0 16px}
@@ -388,7 +392,7 @@ footer{background:var(--navy);color:#b9c9ec;padding:56px 0 110px;margin-top:20px
   .repair-cta .btn{flex:1}
 }
 
-/* ============ 3D PREMIUM DEMO LAYER ============ */
+/* ============ 3D PREMIUM LAYER ============ */
 body{overflow-x:clip}
 ::selection{background:#8b5cf6;color:#fff}
 #scrollProgress{position:fixed;top:0;left:0;height:4px;width:100%;z-index:120;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(92deg,#1b8cff,#8b5cf6,#ec2c8c,#ff8a00);pointer-events:none}
@@ -421,7 +425,6 @@ body{overflow-x:clip}
 @keyframes gradShine{from{background-position:0% 50%}to{background-position:100% 50%}}
 .stars{display:inline-block;animation:starTwinkle 2.2s ease-in-out infinite}
 @keyframes starTwinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.75;transform:scale(1.06)}}
-.demo-pill{background:linear-gradient(92deg,rgba(27,140,255,.5),rgba(236,44,140,.5));border-color:rgba(255,255,255,.55)}
 .hero-hint{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.4);color:#dbe7ff;font-size:13.5px;font-weight:700}
 .hero-hint .arrows{display:inline-block;animation:nudgeX 1.6s ease-in-out infinite;font-size:16px;color:#fff}
 @keyframes nudgeX{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
@@ -578,7 +581,6 @@ body{overflow-x:clip}
     <div class="wrap">
       <span><svg><use href="#i-pin"/></svg><b>C COMPUTER</b><span class="tb-long">&nbsp;– The Computer House&nbsp;|&nbsp;Katargam, Surat, Gujarat</span><span class="tb-short">&nbsp;· Katargam, Surat</span></span>
       <div class="tb-right">
-        <span class="demo-pill">✦ 3D DEMO DESIGN</span>
         <span><svg><use href="#i-clock"/></svg>Mon – Sat: 10:00 AM – 8:00 PM</span>
         <span><svg><use href="#i-phone"/></svg>+91 81600 88439</span>
       </div>
@@ -746,6 +748,13 @@ body{overflow-x:clip}
         <span class="brand">SAMSUNG · SMART MONITOR</span>
         <h3>Samsung Smart Monitor M5 32&quot;</h3>
         <p class="m5-model">Model: LS32FM500EWXXL · <span class="gu">મોનિટર + Smart TV, બંને એકમાં</span></p>
+        <div class="m5-price-strip">
+          <div>
+            <div class="price-label">કિંમત · PRICE</div>
+            <div class="amt">₹17,500 <small>માત્ર · ONLY</small></div>
+          </div>
+          <a class="btn btn-green" href="https://wa.me/918160088439?text=Namaste%20C%20Computer%2C%20mane%20Samsung%20Smart%20Monitor%20M5%2032%20inch%20(LS32FM500EWXXL)%20%E2%82%B917%2C500%20ma%20joiye%20che.%20Stock%20che%3F" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg><span class="gu">WhatsApp પર બુક કરો</span></a>
+        </div>
         <p class="m5-desc"><span class="gu">મોટી 32 ઇંચ સ્ક્રીન — ઓફિસ કામ, ઓનલાઇન ક્લાસ, ફિલ્મ અને મોબાઇલ મિરરિંગ, બધું એક જ મોનિટરમાં. કમ્પ્યુટર વગર સીધી Smart TV એપ્સ પણ ચાલે, રિમોટ સાથે.</span></p>
         <div class="specs">
           <span>32&quot; Full HD 1920×1080</span><span>VA Panel</span><span>60Hz</span><span>4ms Response</span>
@@ -1265,7 +1274,7 @@ var io = new IntersectionObserver(function(entries){
 },{threshold:.12});
 document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
 
-/* ============ 3D DEMO: motion engine (light, iPhone-friendly) ============ */
+/* ============ 3D motion engine (light, iPhone-friendly) ============ */
 (function(){
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
