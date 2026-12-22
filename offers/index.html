@@ -59,6 +59,10 @@ h1 em{font-family:"Instrument Serif",Georgia,serif;font-weight:400;color:var(--e
 .visit p{margin:0;color:#b9c7e2}
 .visit .btn{margin:0;background:#16c25c}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;text-align:center;padding:20px 14px}
+.tag{position:absolute;left:10px;top:10px;background:var(--electric);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.btn.alt{margin-top:0;background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.alt:hover{background:var(--mist)}
+.b .btn:not(.alt){margin-top:auto}
 #lb{position:fixed;inset:0;background:rgba(5,10,25,.92);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
 #lb.on{display:flex}
 #lb img{max-width:100%;max-height:100%;border-radius:12px;object-fit:contain}
@@ -283,6 +287,53 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;text
 <footer>C COMPUTER, The Computer House &middot; Katargam, Surat &middot; Prices change often, please confirm on WhatsApp.</footer>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Poster preview"><button type="button" aria-label="Close">&times;</button><img alt=""></div>
+<script>
+/* Products come live from the shop's Google Sheet. If it cannot load, the cards above stay. */
+(function(){
+  var SHEET='1-4-Za2K-5RAb9vyb7Nf6ZpilnwgtDBCC18MJ3WChtSQ';
+  var WA='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.47 15l-1.5 5.5 5.64-1.48A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.4 1.34-1.93 1.38-.5.05-.97.23-3.28-.68-2.78-1.1-4.55-3.95-4.69-4.14-.14-.18-1.12-1.5-1.12-2.86 0-1.37.7-2.03.97-2.3.25-.28.55-.35.73-.35h.52c.17 0 .4-.06.62.48.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.19-.14.3-.28.46-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.28.7 1.15 1.5 1.86 1.03.92 1.9 1.2 2.17 1.34.28.14.44.12.6-.07.16-.19.7-.8.88-1.08.19-.28.37-.23.62-.14.26.09 1.62.76 1.9.9.28.14.46.21.53.32.07.12.07.67-.18 1.37Z"/></svg>';
+  function parse(t){var rows=[],r=[],c='',q=false,i=0,ch;
+    for(;i<t.length;i++){ch=t[i];
+      if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+      else if(ch=='"')q=true;
+      else if(ch==','){r.push(c);c=''}
+      else if(ch=='\n'){r.push(c);rows.push(r);r=[];c=''}
+      else if(ch!='\r')c+=ch}
+    if(c.length||r.length){r.push(c);rows.push(r)} return rows}
+  function img(u){u=(u||'').trim(); if(!u) return '';
+    var m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||u.match(/drive\.google\.com\/(?:open|uc)\?[^#]*id=([\w-]+)/);
+    if(m) return 'https://lh3.googleusercontent.com/d/'+m[1]+'=w900';
+    return /^https?:\/\//.test(u)||u[0]=='/'?u:''}
+  function el(tag,cls,txt){var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e}
+  function card(r){
+    var photo=img(r[1]),brand=(r[2]||'').trim(),name=(r[3]||'').trim(); if(!name) return null;
+    var price=(r[8]||'').trim(),tag=(r[9]||'').trim(),buy=(r[10]||'').trim();
+    var a=el('article','card'),ph=el('button','ph'); ph.type='button'; ph.setAttribute('aria-label','View photo of '+name);
+    if(photo){var im=new Image(); im.alt=(brand+' '+name).trim(); im.decoding='async'; im.loading='lazy'; im.setAttribute('data-full',photo);
+      var th=photo.replace(/(\.webp)$/,'-thumb$1');
+      if(/\/images\/offers\//.test(photo)&&th!==photo&&!/-thumb\.webp$/.test(photo)){im.src=th; im.onerror=function(){im.onerror=null; im.src=photo}} else im.src=photo;
+      im.style.objectPosition='50% 30%'; ph.appendChild(im); ph.appendChild(el('i','','View photo'));}
+    if(tag) ph.appendChild(el('span','tag',tag));
+    a.appendChild(ph);
+    var b=el('div','b'); if(brand) b.appendChild(el('div','br',brand)); b.appendChild(el('h2','',name));
+    var tl=el('div','tiles'),n=0;
+    for(var k=4;k<=7;k++){var sp=(r[k]||'').trim(); if(!sp) continue; var j=sp.indexOf(':'),lab=j>0?sp.slice(0,j).trim():'',val=j>0?sp.slice(j+1).trim():sp;
+      var t=el('div','t'); if(lab) t.appendChild(el('span','',lab)); t.appendChild(el('b','',val)); tl.appendChild(t); n++}
+    if(n) b.appendChild(tl);
+    var pr=el('div','pr'),pd=el('div'); pd.appendChild(el('small','','PRICE')); pd.appendChild(el('strong','',price||'Ask on WhatsApp')); pr.appendChild(pd);
+    var pill=el('span','pill'); pill.appendChild(el('u')); pill.appendChild(document.createTextNode('Ask for stock')); pr.appendChild(pill); b.appendChild(pr);
+    var w=el('a','btn'); w.rel='noopener'; w.href='https://wa.me/918160088439?text='+encodeURIComponent('Hello C COMPUTER, I want price of '+(brand+' '+name).trim());
+    w.innerHTML=WA; w.appendChild(document.createTextNode('Enquire on WhatsApp')); b.appendChild(w);
+    if(/^https?:\/\//.test(buy)){var bu=el('a','btn alt','Buy now'); bu.href=buy; bu.target='_blank'; bu.rel='noopener noreferrer nofollow'; b.appendChild(bu)}
+    a.appendChild(b); return a}
+  fetch('https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?tqx=out:csv&sheet=Sheet1').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+    var rows=parse(t).slice(1),cards=[];
+    rows.forEach(function(r){if(/^\s*no\s*$/i.test(r[0]||'')) return; var c=card(r); if(c) cards.push(c)});
+    if(!cards.length) return;
+    var g=document.getElementById('grid'); g.textContent=''; cards.forEach(function(c){g.appendChild(c)});
+  }).catch(function(){});
+})();
+</script>
 <script>
 (function(){
   var lb=document.getElementById('lb'),im=lb.querySelector('img');
