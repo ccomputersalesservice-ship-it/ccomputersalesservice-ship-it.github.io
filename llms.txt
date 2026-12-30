@@ -1,0 +1,28 @@
+# C COMPUTER – The Computer House
+
+> Computer shop in Katargam, Surat, Gujarat, India, selling laptops and desktops and providing repair and upgrade services.
+
+## Shop details
+- Name: C COMPUTER – The Computer House
+- Address: C-5 Near Business Fair, Laxmi Nagar Society, Katargam Road, Surat, Gujarat 395004, India
+- Phone / WhatsApp: +91 81600 88439
+- Opening hours: Monday to Saturday, 10:00 AM to 8:00 PM
+- Website: https://ccomputersalesservice-ship-it.github.io/
+- Instagram: @ccomputersurat (https://www.instagram.com/ccomputersurat/)
+
+## Services
+- Laptop sales
+- Desktop and gaming PC sales
+- Laptop and desktop repair and service
+- CCTV camera sales and installation
+- Printer sales and service
+- SSD and RAM upgrades
+
+## Pages
+- [Home](https://ccomputersalesservice-ship-it.github.io/)
+- [Laptops](https://ccomputersalesservice-ship-it.github.io/laptops/)
+- [Desktops & Gaming](https://ccomputersalesservice-ship-it.github.io/desktops-gaming/)
+- [Repair & Service](https://ccomputersalesservice-ship-it.github.io/repair-service/)
+- [Offers](https://ccomputersalesservice-ship-it.github.io/offers/)
+- [About](https://ccomputersalesservice-ship-it.github.io/about/)
+- [Contact](https://ccomputersalesservice-ship-it.github.io/contact/)
