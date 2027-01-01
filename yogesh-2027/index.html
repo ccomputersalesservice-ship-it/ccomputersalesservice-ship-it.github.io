@@ -531,7 +531,7 @@ async function api(body){
     catch(e){throw {message:"Internet ke Google sathe jodan nathi. Fari try karo."}}
     if(j.err==="PIN"){try{localStorage.removeItem(PINK)}catch(e){}await askPin("PIN khoto che, fari nakho");continue}
     if(j.err==="LOCK")throw {message:"Ghana khota PIN nakhaya: 1 kalak pachhi try karo"};
-    if(j.err==="NOPIN")throw {message:"Haji PIN set nathi: PC par Tracker sheet ma YOGESH APP menu thi PIN set karo"};
+    if(j.err==="NOPIN"){try{localStorage.removeItem(PINK)}catch(e){}throw {message:"Haji PIN set nathi. Pehla PC na Chrome ma \"Phone app no PIN\" page par PIN set karo, pachhi aa app bandh kari fari kholo."}}
     if(j.err)throw {message:j.err};
     return j;
   }
