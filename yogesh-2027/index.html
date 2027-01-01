@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="gu-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="YOGESH">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0d0e10">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<title>YOGESH 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f5f7;--card:#fff;--ink:#111315;--mute:#5d646b;--line:#e3e6ea;--red:#e31b23;--red2:#b5121a;--soft:#fdeced;--green:#178a3e;--softg:#e8f6ed;--amber:#c98a00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,.num{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.1}
+button,select,input{font:inherit;font-size:16px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 14px}
+header{background:#0d0e10;color:#fff;padding:12px 0 14px;padding-top:calc(12px + env(safe-area-inset-top))}
+header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.badge{width:46px;height:46px;border-radius:12px;background:var(--red);display:grid;place-items:center;font:800 26px "Inter Tight",sans-serif;color:#fff;flex:none}
+.brand h1{font-size:28px;letter-spacing:.5px}
+.brand small{display:block;opacity:.75;font-size:13px;margin-top:2px}
+#mon{background:#fff;color:var(--ink);border:0;border-radius:10px;padding:8px 12px;min-height:44px;font-weight:600}
+main{padding:14px 0 20px}
+.page[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.g2{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lab{font-size:14px;color:var(--mute);font-weight:600}
+.big{font-size:42px;font-weight:800;margin:6px 0}
+.bar{height:12px;background:#e8eaed;border-radius:7px;overflow:hidden;margin:8px 0 6px}
+.bar i{display:block;height:100%;width:0;background:var(--red);border-radius:7px;transition:width .4s}
+.bar.g i{background:var(--green)}.bar.a i{background:#f2b705}.bar.b i{background:#1d64d8}
+.soft{background:var(--soft);border-color:#f6cfd1}.softg{background:var(--softg);border-color:#cbe9d5}
+.rows{display:grid;gap:8px}
+.rowi{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.rowi .ic{font-size:22px;text-align:center}
+.rowi b{font-family:"Inter Tight",sans-serif;font-size:19px;white-space:nowrap}
+.rowi small{display:block;color:var(--mute);font-size:12.5px}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.band{background:var(--red);color:#fff;border-radius:14px 14px 0 0;padding:12px 16px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.band.dark{background:#0d0e10}
+.band h2{font-size:20px}
+.bandbody{border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;background:var(--card);padding:14px}
+.sec{margin-top:18px}
+.sech{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px}
+.sech h2{font-size:20px}
+.link{background:none;border:1px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer;color:var(--ink);font-weight:600;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:620px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.tile .ic{font-size:28px}
+.tile span{display:block;font-weight:600;font-size:14px;margin-top:2px;overflow-wrap:anywhere}
+.tile b{display:block;font-family:"Inter Tight",sans-serif;font-size:18px;margin-top:2px}
+button.tile{cursor:pointer;color:var(--ink);font:inherit}
+button.tile[aria-pressed=true]{border:2px solid var(--red);background:var(--soft)}
+.bigbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:800;font-size:19px;cursor:pointer;margin-top:12px}
+.kpi{display:flex;gap:12px;align-items:center}
+.kpi .ic{font-size:30px;flex:none}
+.kpi b{display:block;font-family:"Inter Tight",sans-serif;font-size:24px}
+.note{font-size:13px;color:var(--mute)}
+.info{background:#fff8e1;border:1px solid #f1deaa;border-radius:12px;padding:10px 12px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:#0d0e10;color:#fff;font-weight:600;text-align:left;padding:10px 8px;font-size:14px;white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.tot td{background:var(--red);color:#fff;font-weight:700;border:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.tbl table th:first-child{border-top-left-radius:13px}.tbl table th:last-child{border-top-right-radius:13px}
+form.entry{display:grid;gap:12px}
+form.entry label{display:grid;gap:4px;font-size:14px;color:var(--mute);font-weight:600}
+form.entry input,form.entry select{min-height:50px;border:1px solid #cfd4d9;border-radius:12px;padding:8px 12px;background:#fff;color:var(--ink)}
+#fa{font-size:28px;font-weight:800;font-family:"Inter Tight",sans-serif;background:var(--soft);border-color:#f3b9bc}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pay button{min-height:56px;border:2px solid #cfd4d9;border-radius:12px;background:#fff;color:var(--ink);font-weight:700;font-size:16px;cursor:pointer;padding:2px}
+.pay button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+#save{min-height:62px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:800;font-size:20px;cursor:pointer}
+#save:disabled{opacity:.6}
+#msg{font-weight:600;min-height:1.4em}
+.err{background:#fde7e5;border:1px solid #f3b9b5;border-radius:12px;padding:12px;margin-bottom:12px}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav.bottom .in{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+nav.bottom button{border:0;background:none;border-radius:12px;padding:6px 2px;min-height:56px;display:grid;place-items:center;gap:0;cursor:pointer;color:#3d434a;font-size:12.5px;font-weight:600}
+nav.bottom button .ic{font-size:21px;line-height:1.1}
+nav.bottom button[aria-current=page]{background:var(--red);color:#fff}
+.topt{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.topt button{flex:1 1 0;min-height:52px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:800;font-size:16px;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px}
+.topt button[aria-current=page]{background:var(--red);color:#fff;border-color:var(--red)}
+@media(max-width:620px){.topt{display:none}}
+:focus-visible{outline:3px solid #1d64d8;outline-offset:2px}
+.wcard{background:#0d0e10;color:#fff;border-radius:16px;padding:16px}
+.wcard .lab,.wcard .note{color:#c4c9cf}
+.wcard .wbal{font:800 36px "Inter Tight",sans-serif;display:block}
+.wbtn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.wbtn button{min-height:64px;border:0;border-radius:14px;font-weight:800;font-size:20px;cursor:pointer;display:grid;place-items:center;line-height:1.15;padding:6px}
+.wbtn button small{display:block;font-weight:600;font-size:12.5px;opacity:.9}
+.wbtn .win{background:#178a3e;color:#fff}.wbtn .wout{background:var(--red);color:#fff}
+.wbtn button[aria-pressed=true]{outline:3px solid #fff;outline-offset:-5px}
+.wopen{margin-top:10px;background:none;border:1px solid #4a4f55;color:#fff;border-radius:10px;padding:8px 12px;font-weight:600;cursor:pointer;font-size:14px}
+#wf{margin-top:12px;background:#fff;color:var(--ink);border-radius:14px;padding:14px}
+#wf[hidden]{display:none}
+#wa{font-size:28px;font-weight:800;font-family:"Inter Tight",sans-serif}
+#wsave{min-height:56px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:800;font-size:18px;cursor:pointer}
+#wsave:disabled{opacity:.6}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><div class="badge" aria-hidden="true">Y</div><div><h1>YOGESH</h1><small>C Computer · 2027 Tracker · Office, Ghar, Goals</small></div></div>
+  <select id="mon" aria-label="Mahino"></select>
+</div></header>
+
+<main class="wrap">
+  <div id="err" class="err" hidden></div>
+  <div class="topt" role="navigation" aria-label="Page">
+    <button type="button" data-go="home">🏠 HOME</button><button type="button" data-go="office">🏪 OFFICE</button><button type="button" data-go="ghar">🏡 GHAR</button><button type="button" data-go="goals">🎯 GOALS</button><button type="button" data-go="sum">📊 SUMMARY</button>
+  </div>
+
+  <!-- HOME -->
+  <section class="page" id="p-home">
+    <div class="grid g2">
+      <div class="card soft">
+        <div class="lab" id="hOffLab">Office summary</div>
+        <div class="big num" id="hSale">-</div>
+        <div class="bar"><i id="hSaleBar"></i></div>
+        <div class="lab" id="hSaleGoal">Sale goal -</div>
+      </div>
+      <div class="rows" id="hOffRows"></div>
+    </div>
+    <div class="sec">
+      <div class="sech"><h2 id="hTopLab">Office kharcho (top 5)</h2><button class="link" type="button" data-go="office">Badhu juo →</button></div>
+      <div class="tiles" id="hTop"></div>
+    </div>
+    <div class="sec">
+      <div class="band"><h2 id="hGharLab">🏡 GHAR summary</h2></div>
+      <div class="bandbody">
+        <div class="grid g2">
+          <div class="card soft">
+            <div class="lab">Ghar no kul kharcho</div>
+            <div class="big num" id="hGhar">-</div>
+            <div class="bar"><i id="hGharBar"></i></div>
+            <div class="lab" id="hGharBud">Budget -</div>
+          </div>
+          <div class="rows" id="hGharRows"></div>
+        </div>
+        <button class="bigbtn" type="button" data-go="ghar" data-focus="1">🏠 + Ghar kharcho lakho</button>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="band dark"><h2>🎯 GOALS 2027</h2></div>
+      <div class="bandbody"><div class="grid g4" id="hGoals"></div></div>
+    </div>
+  </section>
+
+  <!-- OFFICE -->
+  <section class="page" id="p-office" hidden>
+    <div class="info">🔄 Office ni badhi vigat staff sheet ane Tracker sheet mathi aapo-aap aave che. Ahiya kai lakhvanu nathi.</div>
+    <div class="grid g4 sec" id="oKpi"></div>
+    <div class="grid g4 sec" id="oSale"></div>
+    <div class="sec">
+      <div class="sech"><h2 id="oCatLab">Office kharcho khana pramane</h2></div>
+      <div class="tiles" id="oCats"></div>
+    </div>
+    <div class="sec">
+      <div class="sech"><h2 id="oEntLab">Office entry</h2></div>
+      <div class="tbl"><table><thead><tr><th>Tarikh</th><th>Khanu</th><th>Vigat</th><th class="n">Rakam</th></tr></thead><tbody id="oRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- GHAR -->
+  <section class="page" id="p-ghar" hidden>
+    <div class="grid g2">
+      <div class="card soft">
+        <div class="kpi"><span class="ic">🏠</span><div><div class="lab" id="gLab">Ghar no kharcho</div><b class="num" id="gVal">-</b></div></div>
+        <div class="bar"><i id="gBar"></i></div>
+        <div class="lab" id="gBud">Budget -</div>
+      </div>
+      <div class="card softg">
+        <div class="kpi"><span class="ic">🐷</span><div><div class="lab">Aa mahina ni fix bachat</div><b class="num" id="gBach">-</b></div></div>
+        <div class="note" id="gBachSub" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="wcard">
+        <div class="kpi"><span class="ic">👛</span><div><div class="lab">Wallet ma atyare</div><span class="wbal" id="wBal">-</span></div></div>
+        <div class="note" id="wSub"></div>
+        <div class="wbtn"><button type="button" class="win" data-w="IN" aria-pressed="false">⬇️ IN<small>wallet ma mukya</small></button><button type="button" class="wout" data-w="OUT" aria-pressed="false">⬆️ OUT<small>wallet mathi vaparya</small></button></div>
+        <button type="button" class="wopen" data-w="Opening" aria-pressed="false">✏️ Opening set karo (wallet ma atyare ketla che)</button>
+        <form id="wf" class="entry" autocomplete="off" hidden>
+          <div class="lab" id="wfLab" style="font-size:16px;color:var(--ink)">-</div>
+          <div class="two"><label>Tarikh<input id="wd" type="date" required></label><label>Rakam (₹)<input id="wa" type="number" inputmode="numeric" min="0" step="1" required placeholder="0"></label></div>
+          <label>Note<input id="wn" type="text" placeholder="khali rakho to chale"></label>
+          <button id="wsave" type="submit">💾 SAVE</button>
+          <div id="wmsg" role="status" style="font-weight:600"></div>
+        </form>
+      </div>
+      <div class="tbl" style="margin-top:10px"><table><thead><tr><th>Tarikh</th><th>Wallet</th><th class="n">Rakam</th></tr></thead><tbody id="wRows"></tbody></table></div>
+    </div>
+
+    <div class="sec">
+      <div class="band"><h2>➕ Navi ghar entry</h2></div>
+      <div class="bandbody">
+        <div class="lab" style="margin-bottom:8px">Khanu pasand karo</div>
+        <div class="tiles" id="gPick"></div>
+        <form class="entry sec" id="f" autocomplete="off">
+          <div class="two">
+            <label>Tarikh<input id="fd" type="date" required></label>
+            <label>Khanu<select id="fk" required></select></label>
+          </div>
+          <label>Rakam (₹)<input id="fa" type="number" inputmode="numeric" min="0" step="1" required placeholder="0"></label>
+          <div><div class="lab" style="margin-bottom:4px">Kevi rite chukavya</div>
+            <div class="pay" role="group" aria-label="Kevi rite chukavya"><button type="button" data-p="Cash">💵 Cash</button><button type="button" data-p="HDFC">HDFC</button><button type="button" data-p="IDBI">IDBI</button><button type="button" data-p="Wallet">👛 Wallet</button></div></div>
+          <label>Note (kone mate / shu)<input id="fn" type="text" placeholder="khali rakho to chale"></label>
+          <button id="save" type="submit">💾 SAVE KARO</button>
+          <div id="msg" role="status"></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="rowi" id="gPay"><span class="ic">💳</span><div><span>Kevi rite chukavya</span><small id="gPaySub">-</small></div><b id="gPayTot">-</b></div>
+    </div>
+
+    <div class="sec">
+      <div class="sech"><h2 id="gEntLab">Ghar entry</h2><span class="note" id="gEntTot"></span></div>
+      <div class="tbl"><table><thead><tr><th>Tarikh</th><th>Khanu</th><th class="n">Rakam</th></tr></thead><tbody id="gRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- GOALS -->
+  <section class="page" id="p-goals" hidden>
+    <div class="grid g4" id="goKpi"></div>
+    <div class="sec">
+      <div class="band dark"><h2>🏠 Makan fund (down payment)</h2></div>
+      <div class="bandbody">
+        <div class="grid g4" id="goMk"></div>
+        <div class="bar g" style="height:18px;margin-top:14px"><i id="goMkBar"></i></div>
+        <div class="lab" id="goMkLab">-</div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="band dark"><h2>🐷 Bachat ane dhandha na goal (2027)</h2></div>
+      <div class="bandbody" style="padding:0"><div style="overflow-x:auto"><table><thead><tr><th>Goal</th><th class="n">Varsh target</th><th class="n">Bharayu</th><th>Pragati</th></tr></thead><tbody id="goRows"></tbody></table></div></div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section class="page" id="p-sum" hidden>
+    <div class="grid g4" id="sKpi"></div>
+    <div class="sec tbl"><table><thead><tr><th>Mahino</th><th class="n">Sale</th><th class="n">Profit</th><th class="n">Office kharcho</th><th class="n">Ghar kharcho</th><th class="n">Bachat</th><th class="n">Makan fund</th><th class="n">Hath ma vadhelu</th></tr></thead><tbody id="sRows"></tbody></table></div>
+    <p class="note">Ghar kharcho ma ghar, tahevar ane EMI avi jay che. Hath ma vadhelu = profit − badho kharcho − bachat − makan fund.</p>
+  </section>
+
+  <p class="note" style="margin-top:18px">Badhi vigat Google Sheet "YOGESH - 2027 GHAR KHARCHO ANE BACHAT TRACKER" mathi aave che. <a href="https://docs.google.com/spreadsheets/d/1ObZLumSVFpPuLzbelT8WmlXDwoTNKUNvOnZsqEmt6yA/edit">Sheet kholo</a>. <span id="upd"></span></p>
+</main>
+
+<nav class="bottom" aria-label="Page"><div class="in">
+  <button type="button" data-go="home"><span class="ic">🏠</span>Home</button>
+  <button type="button" data-go="office"><span class="ic">🏪</span>Office</button>
+  <button type="button" data-go="ghar"><span class="ic">➕</span>Ghar</button>
+  <button type="button" data-go="goals"><span class="ic">🎯</span>Goals</button>
+  <button type="button" data-go="sum"><span class="ic">📊</span>Summary</button>
+</div></nav>
+
+<script>
+{
+const SID="1ObZLumSVFpPuLzbelT8WmlXDwoTNKUNvOnZsqEmt6yA", GS="Google Sheets";
+const M=["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
+const Mn=m=>M[m].charAt(0)+M[m].slice(1).toLowerCase();
+const $=i=>document.getElementById(i);
+const num=s=>{const v=Number(String(s??"").replace(/[^0-9.\-]/g,""));return isFinite(v)?v:0};
+const inr=n=>{n=Math.round(n);const neg=n<0;let s=String(Math.abs(n));if(s.length>3){const last=s.slice(-3);let rest=s.slice(0,-3);rest=rest.replace(/\B(?=(\d{2})+(?!\d))/g,",");s=rest+","+last}return (neg?"-":"")+"₹"+s};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const OFF=["Aavak","Sale","Dukan"], GH=["Ghar","Tahevar","EMI","Bachat","Makan"];
+let mcp=null,W=[],wMode="",B=[],S=[],K=[],E=[],X=[],XP=[],cur=0,page="home",pay="Cash";
+try{const pp=localStorage.getItem("trkPay");if(["Cash","HDFC","IDBI","Wallet"].includes(pp))pay=pp}catch(e){}
+try{const pg=localStorage.getItem("trkPage");if(["home","office","ghar","goals","sum"].includes(pg))page=pg}catch(e){}
+{const d=new Date();cur=d.getFullYear()===2027?d.getMonth():0;}
+$("mon").innerHTML=M.map((m,i)=>`<option value="${i}">${m} 2027</option>`).join("");
+$("mon").value=cur;$("fd").value=today();$("wd").value=today();
+
+const ICONS=[["profit","💰"],["gst sale","🧾"],["bina gst","💵"],["light","⚡"],["nasto","☕"],["chaa","☕"],["petrol","⛽"],["courier","🛵"],["repair","🛠️"],["bhadu","🏬"],["internet","📶"],["staff","👥"],["safai","🧹"],["packing","📦"],["gift","🎁"],["mobile","📱"],["bank","🏦"],["ca ","🧾"],["hisab","🧾"],["software","💿"],["marketing","📣"],["saman","🖊️"],["hospital","🏥"],["kapda","👕"],["school","🎒"],["anita","👩"],["bill","💡"],["gam","🛕"],["dad","👴"],["khavanu","🍱"],["sadi","🥻"],["mandir","🛕"],["board","🔌"],["bahar","🍽️"],["vyavhar","🎁"],["personal","🧍"],["tahevar","🎉"],["emi","🏦"],["sip","📈"],["lic","🛡️"],["gold","🪙"],["mandal","🤝"],["ergo","❤️‍🩹"],["makan","🏠"],["ghar kharcho","🛒"],["dukan kharcho","🏪"],["bijo","📌"],["bija","📌"]];
+const icon=n=>{const s=" "+String(n).toLowerCase()+" ";for(const [k,v] of ICONS)if(s.includes(k))return v;return "📌"};
+
+function vals(res){let p=res?.payload;if(typeof p==="string"){try{p=JSON.parse(p)}catch(e){}}return p?.values||p?.content?.values||[]}
+async function get(range){return vals(await mcp.callTool(GS,"get_values",{spreadsheetId:SID,range},{cache:false}))}
+function showErr(e){const el=$("err");el.hidden=false;const c=e?.code;
+  el.textContent=c==="needs_reauth"?"Google login fari karo.":
+   c==="server_not_connected"?"Google Sheets connector jodelu nathi. Claude ma Settings ma Google Sheets jodo.":
+   c==="approval_required"||c==="consent_denied"?"Aa app ne Google Sheets vaparvani rajaa aapo, pachhi page fari kholo.":
+   "Sheet sathe jodan na thayu. Thodi var pachhi fari try karo. ("+(e?.message||"")+")"}
+
+const row=r=>B[r-4]||[];
+const mv=(r,m)=>num(row(r)[1+m]);
+const yv=r=>{let t=0;for(let m=0;m<12;m++)t+=mv(r,m);return t};
+const bh=n=>(K.find(r=>r[0]===n)||[])[1]||"";
+const sm=(name,m)=>num((S.find(r=>r[0]===name)||[])[2+m]);
+const sy=name=>num((S.find(r=>r[0]===name)||[])[14]);
+const kb=(name,m)=>num((K.find(r=>r[0]===name)||[])[2+m]);
+const ky=name=>num((K.find(r=>r[0]===name)||[])[14]);
+const inM=(r,m)=>{const d=String(r[0]||"").split("-");return Number(d[1])===m+1&&d[2]==="2027"};
+const dk=r=>{const d=String(r[0]||"").split("-");return (Number(d[2])||0)*10000+(Number(d[1])||0)*100+(Number(d[0])||0)};
+const BACH=["SIP","LIC","Gold","Mandal","HDFC Ergo"];
+
+const rowi=(ic,lab,val,sub,cls)=>`<div class="rowi"><span class="ic">${ic}</span><div><span>${esc(lab)}</span>${sub?`<small>${sub}</small>`:""}</div><b class="${cls||""}">${val}</b></div>`;
+const kpi=(ic,lab,val,cls,extra)=>`<div class="card ${extra||""}"><div class="kpi"><span class="ic">${ic}</span><div><div class="lab">${esc(lab)}</div><b class="num ${cls||""}">${val}</b></div></div></div>`;
+const tile=(n,v)=>`<div class="tile"><div class="ic">${icon(n)}</div><span>${esc(n)}</span><b>${inr(v)}</b></div>`;
+const goalCard=(ic,lab,tgt,saved,bar,fmt)=>`<div class="card"><div class="kpi"><span class="ic">${ic}</span><div><div class="lab">${esc(lab)}</div><small class="note">Target ${fmt(tgt)}</small></div></div><div class="bar ${bar}"><i style="width:${Math.min(100,pct(saved,tgt))}%"></i></div><div class="note">${pct(saved,tgt)}% · Bharayu <b>${fmt(saved)}</b></div></div>`;
+
+function render(){
+  const m=cur, mn=Mn(m);
+  const sale=mv(23,m), sg=mv(22,m), gst=mv(24,m), prof=mv(27,m), pg=mv(26,m);
+  const ok=mv(32,m), obud=mv(31,m);
+  const gk=mv(35,m)+mv(38,m)+mv(41,m), gb=mv(34,m)+mv(37,m)+mv(40,m);
+  const fb=mv(44,m), fbg=mv(43,m), mk=mv(49,m), mkn=mv(48,m), left=mv(51,m);
+  const dukan=S.filter(r=>r[1]==="Dukan"&&r[0]).map(r=>[r[0],num(r[2+m])]);
+  const fund=num(row(12)[1]), tgt=num(row(6)[1]), baki=num(row(13)[1]), mon=num(row(17)[1]), budget=num(row(5)[1]);
+  const perM=mon?Math.ceil(baki/mon/100)*100:baki;
+
+  // HOME
+  $("hOffLab").textContent=mn+" – Office summary (kul sale)";
+  $("hSale").textContent=inr(sale);
+  $("hSaleBar").style.width=Math.min(100,pct(sale,sg))+"%";
+  $("hSaleGoal").textContent="Sale goal "+inr(sg)+" ("+pct(sale,sg)+"%)";
+  $("hOffRows").innerHTML=rowi("📈","Kul sale",inr(sale),"GST "+inr(gst)+" · Kachu "+inr(sale-gst))+rowi("💰","Profit",inr(prof),"Goal "+inr(pg)+" · profit sheet pachhi jodashe")+rowi("🧾","Office kharcho",inr(ok),"Budget "+inr(obud))+rowi("✅","Chokhho nafo",inr(prof-ok),"Profit − office kharcho",prof-ok<0?"neg":"pos");
+  $("hTopLab").textContent=mn+" – Office kharcho (top 5)";
+  const top=dukan.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  $("hTop").innerHTML=top.length?top.map(([n,v])=>tile(n,v)).join(""):`<div class="note" style="grid-column:1/-1">Aa mahine haju office kharcho nathi.</div>`;
+  $("hGharLab").textContent="🏡 GHAR – "+mn+" summary";
+  $("hGhar").textContent=inr(gk);
+  $("hGharBar").style.width=Math.min(100,pct(gk,gb))+"%";
+  $("hGharBud").innerHTML="Budget "+inr(gb)+" · "+(gb-gk<0?`<span class="neg">vadhu ${inr(gk-gb)}</span>`:`<span class="pos">baki ${inr(gb-gk)}</span>`);
+  $("hGharRows").innerHTML=rowi("🐷","Fix bachat",inr(fb),"Goal "+inr(fbg))+rowi("🏠","Makan fund ma mukya",inr(mk),"Niyam pramane "+inr(mkn))+rowi("🎉","Tahevar / birthday",inr(mv(38,m)),"Budget "+inr(mv(37,m)))+rowi("👛","Hath ma vadhelu",inr(left),"",left<0?"neg":"pos");
+  $("hGoals").innerHTML=goalCard("🏠","Makan down payment",tgt,fund,"g",inr)+goalCard("📈","Sale 2027",yv(22),yv(23),"b",inr)+goalCard("💰","Profit 2027",yv(26),yv(27),"",inr)+goalCard("🐷","Fix bachat 2027",yv(43),yv(44),"a",inr);
+
+  // OFFICE
+  $("oKpi").innerHTML=kpi("🧾",mn+" office kharcho",inr(ok),"","soft")+kpi("🗂️","Mahina nu budget",inr(obud))+kpi("🎯","Baki budget",inr(obud-ok),obud-ok<0?"neg":"pos","softg")+kpi("📊","Vaparyu",pct(ok,obud)+"%");
+  $("oSale").innerHTML=kpi("📈","Kul sale",inr(sale))+kpi("🧾","GST sale",inr(gst))+kpi("💵","Kachu sale",inr(sale-gst))+kpi("💰","Profit (profit sheet pachhi)",inr(prof),"","softg");
+  $("oCatLab").textContent=mn+" – office kharcho khana pramane";
+  const oc=dukan.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+  $("oCats").innerHTML=oc.length?oc.map(([n,v])=>tile(n,v)).join(""):`<div class="note" style="grid-column:1/-1">Aa mahine haju office kharcho nathi.</div>`;
+  $("oEntLab").textContent=mn+" 2027 – office entry";
+  const ol=E.filter(r=>inM(r,m)&&OFF.includes(bh(r[1]))).map(r=>[r[0],r[1],r[3]||"",num(r[2])]).concat(X.filter(r=>inM(r,m)&&OFF.includes(bh(r[6]))).map(r=>[r[0],r[6],"Staff sheet: "+(r[1]||""),num(r[5])])).sort((a,b)=>dk(b)-dk(a));
+  const oexp=ol.filter(r=>bh(r[1])==="Dukan").reduce((t,r)=>t+r[3],0);
+  $("oRows").innerHTML=ol.length?ol.slice(0,80).map(r=>`<tr><td>${esc(r[0])}</td><td>${icon(r[1])} ${esc(r[1])}</td><td>${esc(r[2])}</td><td class="n">${inr(r[3])}</td></tr>`).join("")+`<tr class="tot"><td colspan="3">Kul office kharcho (${mn})</td><td class="n">${inr(oexp)}</td></tr>`:`<tr><td colspan="4" class="note">Aa mahine haju koi office entry nathi.</td></tr>`;
+
+  // WALLET
+  const ops=W.filter(r=>r[1]==="Opening");let od=0,ob=0;
+  ops.forEach(r=>{const k=dk(r);if(k>=od){od=k;ob=num(r[2])}});
+  const wIn=W.filter(r=>r[1]==="IN"&&dk(r)>=od).reduce((a,r)=>a+num(r[2]),0);
+  const wOut=W.filter(r=>r[1]==="OUT"&&dk(r)>=od).reduce((a,r)=>a+num(r[2]),0);
+  const wG=E.filter(r=>r[4]==="Wallet"&&dk(r)>=od).reduce((a,r)=>a+num(r[2]),0);
+  const wb=ob+wIn-wOut-wG;
+  $("wBal").textContent=inr(wb);$("wBal").style.color=wb<0?"#ff8a8a":"#fff";
+  $("wSub").textContent=od?`Opening ${inr(ob)} · IN ${inr(wIn)} · OUT ${inr(wOut)} · Ghar kharcho wallet thi ${inr(wG)}`:"Pehla 'Opening set karo' dabavi wallet ma atyare ketla che te lakho.";
+  const wl=W.filter(r=>dk(r)>=od).map(r=>[r[0],r[1],num(r[2]),r[3]||""]).concat(E.filter(r=>r[4]==="Wallet"&&dk(r)>=od).map(r=>[r[0],"OUT",num(r[2]),"Ghar: "+r[1]])).sort((a,b)=>dk(b)-dk(a)||(a[1]==="Opening")-(b[1]==="Opening"));
+  $("wRows").innerHTML=wl.length?wl.slice(0,15).map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1]==="IN"?"⬇️ IN":r[1]==="OUT"?"⬆️ OUT":"✏️ Opening"}${r[3]?`<div class="note">${esc(r[3])}</div>`:""}</td><td class="n ${r[1]==="OUT"?"neg":r[1]==="IN"?"pos":""}">${r[1]==="OUT"?"−":r[1]==="IN"?"+":""}${inr(r[2])}</td></tr>`).join(""):`<tr><td colspan="3" class="note">Haju wallet ni koi entry nathi.</td></tr>`;
+
+  // GHAR
+  $("gLab").textContent=mn+" no ghar kharcho";
+  $("gVal").textContent=inr(gk);
+  $("gBar").style.width=Math.min(100,pct(gk,gb))+"%";
+  $("gBud").innerHTML="Budget "+inr(gb)+" · "+(gb-gk<0?`<span class="neg">vadhu ${inr(gk-gb)}</span>`:`<span class="pos">baki ${inr(gb-gk)}</span>`);
+  $("gBach").textContent=inr(fb);
+  $("gBachSub").textContent=BACH.map(n=>n+" "+inr(sm(n,m))).join(" · ")+" · Goal "+inr(fbg);
+  const t={Cash:0,HDFC:0,IDBI:0,Wallet:0};
+  E.filter(r=>inM(r,m)&&GH.includes(bh(r[1]))&&t[r[4]]!==undefined).forEach(r=>t[r[4]]+=num(r[2]));
+  XP.filter(r=>inM(r,m)).forEach(r=>{t.Cash+=num(r[2]);t.IDBI+=num(r[3]);t.HDFC+=num(r[4])});
+  $("gPaySub").textContent=`Cash ${inr(t.Cash)} · HDFC ${inr(t.HDFC)} · IDBI ${inr(t.IDBI)} · Wallet ${inr(t.Wallet)}`;
+  $("gPayTot").textContent=inr(t.Cash+t.HDFC+t.IDBI+t.Wallet);
+  $("gEntLab").textContent=mn+" ni ghar entry";
+  const gl=E.filter(r=>inM(r,m)&&GH.includes(bh(r[1]))).map(r=>[r[0],r[1],num(r[2]),[r[4],r[3]].filter(Boolean).join(" · ")]).concat(X.filter(r=>inM(r,m)&&GH.includes(bh(r[6]))).map(r=>[r[0],r[6],num(r[5]),"Staff sheet: "+(r[1]||"")])).sort((a,b)=>dk(b)-dk(a));
+  $("gEntTot").textContent=gl.length?"Kul "+inr(gl.reduce((s,r)=>s+r[2],0)):"";
+  $("gRows").innerHTML=gl.length?gl.slice(0,80).map(r=>`<tr><td>${esc(r[0])}</td><td>${icon(r[1])} ${esc(r[1])}${r[3]?`<div class="note">${esc(r[3])}</div>`:""}</td><td class="n">${inr(r[2])}</td></tr>`).join(""):`<tr><td colspan="3" class="note">Aa mahine haju koi ghar entry nathi.</td></tr>`;
+
+  // GOALS
+  $("goKpi").innerHTML=kpi("🎯","Sale goal 2027",inr(yv(22)))+kpi("📈","Sale atyar sudhi",inr(yv(23)),"","softg")+kpi("💰","Profit goal 2027",inr(yv(26)))+kpi("✅","Profit atyar sudhi",inr(yv(27)),"","softg");
+  $("goMk").innerHTML=kpi("🏠","Makan budget",inr(budget))+kpi("🎯","Down payment target",inr(tgt))+kpi("🐷","Bharayu",inr(fund),"","softg")+kpi("📅","Dar mahine mukvu pade",inr(perM),"","soft");
+  $("goMkBar").style.width=Math.min(100,pct(fund,tgt))+"%";
+  $("goMkLab").textContent=inr(fund)+" / "+inr(tgt)+" ("+pct(fund,tgt)+"%) · Baki "+inr(baki)+" · "+mon+" mahina baki";
+  const gr=BACH.map(n=>[icon(n),n,inr(kb(n,m))+" / mahine",ky(n),sy(n)]).concat([["📈","Sale","Dhandho",yv(22),yv(23)],["💰","Profit","Profit sheet pachhi jodashe",yv(26),yv(27)],["🏠","Makan fund","Niyam pramane",yv(48),yv(49)]]);
+  $("goRows").innerHTML=gr.map(([ic,n,sub,tg,sv])=>`<tr><td>${ic} <b>${esc(n)}</b><div class="note">${esc(sub)}</div></td><td class="n">${inr(tg)}</td><td class="n">${inr(sv)}</td><td style="min-width:120px"><div class="bar g"><i style="width:${Math.min(100,pct(sv,tg))}%"></i></div><span class="note">${pct(sv,tg)}%</span></td></tr>`).join("");
+
+  // SUMMARY
+  let tot=[0,0,0,0,0,0,0];
+  const sr=M.map((x,i)=>{const v=[mv(23,i),mv(27,i),mv(32,i),mv(35,i)+mv(38,i)+mv(41,i),mv(44,i),mv(49,i),mv(51,i)];v.forEach((a,j)=>tot[j]+=a);
+    return `<tr${i===m?' style="background:#fff5f5"':""}><td><b>${Mn(i)}</b></td>${v.map((a,j)=>`<td class="n${j===6&&a<0?" neg":""}">${inr(a)}</td>`).join("")}</tr>`}).join("");
+  $("sRows").innerHTML=sr+`<tr class="tot"><td>Varsh</td>${tot.map(a=>`<td class="n">${inr(a)}</td>`).join("")}</tr>`;
+  $("sKpi").innerHTML=kpi("📈","Kul sale (varsh)",inr(tot[0]),"","softg")+kpi("🧾","Office kharcho (varsh)",inr(tot[2]),"","soft")+kpi("🏡","Ghar kharcho (varsh)",inr(tot[3]),"","soft")+kpi("👛","Hath ma vadhelu (varsh)",inr(tot[6]),tot[6]<0?"neg":"pos","softg");
+}
+
+function fillK(){
+  const keep=$("fk").value;
+  const groups={Ghar:"Ghar kharcho",Tahevar:"Tahevar",EMI:"EMI",Bachat:"Bachat",Makan:"Makan fund"};
+  const by={};K.filter(r=>r[0]&&GH.includes(r[1])).forEach(([n,g])=>{(by[g]??=[]).push(n)});
+  $("fk").innerHTML=Object.keys(by).map(g=>`<optgroup label="${esc(groups[g]||g)}">${by[g].map(n=>`<option>${esc(n)}</option>`).join("")}</optgroup>`).join("");
+  if(keep&&[...$("fk").options].some(o=>o.value===keep))$("fk").value=keep;
+  const picks=["Ghar kharcho","Chhokra nu khavanu / nasto","Hospital ane dava","Chhokra na kapda","School fees","Anita","Petrol","Bill (light, gas, mobile)","Sadi / kapda","Mandir / dharam","Ghar saman (board vagere)","Bahar jamvanu / nasto","Tahevar / birthday","Personal kharcho (Yogesh)","Makan fund"].filter(n=>K.some(r=>r[0]===n));
+  $("gPick").innerHTML=picks.map(n=>`<button type="button" class="tile" data-k="${esc(n)}" aria-pressed="${$("fk").value===n}"><div class="ic">${icon(n)}</div><span>${esc(n)}</span></button>`).join("");
+  $("gPick").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{if([...$("fk").options].some(o=>o.value===b.dataset.k))$("fk").value=b.dataset.k;markPick();$("fa").focus()}));
+}
+function markPick(){$("gPick").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===$("fk").value))}
+$("fk").addEventListener("change",markPick);
+
+async function load(){
+  try{
+    const [b,s,k,e,x,w]=await Promise.all([get("'BUDGET ANE MAKAN'!A4:N51"),get("'MAHINA SUMMARY'!A5:O58"),get("'KHANA ANE BUDGET'!A5:O80"),get("ENTRY!A4:E"),get("'MAHINA SHEET EXPENSE'!A5:H").catch(()=>[]),get("WALLET!A4:D").catch(()=>[])]);
+    W=(w||[]).filter(r=>r[0]&&r[1]);
+    B=b;S=s;E=e;K=k.filter(r=>r[0]);
+    X=(x||[]).filter(r=>r[0]&&r[6]);
+    XP=(x||[]).filter(r=>r[0]&&r[7]==="Ghar");
+    fillK();
+    $("err").hidden=true;
+    $("upd").textContent="Chhelle update: "+new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
+    render();
+  }catch(e){showErr(e)}
+}
+
+const PQ="trkPending";
+const pend=()=>{try{return JSON.parse(localStorage.getItem(PQ)||"[]")}catch(e){return []}};
+const setPend=a=>{try{localStorage.setItem(PQ,JSON.stringify(a))}catch(e){}};
+async function writeRow(x){
+  const T=x.t==="W"?"WALLET":"ENTRY";
+  for(let t=0;t<3;t++){
+    const col=await get(T+"!A1:A");
+    const r=Math.max(4,col.length+1);
+    const vals=x.t==="W"?[x.d,x.k,x.a,x.n?"'"+x.n:""]:[x.d,x.k,x.a,x.n?"'"+x.n:"",x.p||""];
+    await mcp.callTool(GS,"update_values",{spreadsheetId:SID,range:`${T}!A${r}:${x.t==="W"?"D":"E"}${r}`,values:[vals]});
+    const back=(await get(`${T}!B${r}:C${r}`))[0]||[];
+    if(back[0]===x.k&&num(back[1])===x.a)return r;
+  }
+  throw {message:"Sheet ma entry dekhati nathi"};
+}
+async function flush(){
+  const q=pend();if(!q.length||!mcp)return 0;
+  const left=[];let ok=0;
+  for(const x of q){try{await writeRow(x);ok++}catch(e){left.push(x)}}
+  setPend(left);return ok;
+}
+$("f").addEventListener("submit",async ev=>{
+  ev.preventDefault();
+  const d=$("fd").value,k=$("fk").value,a=Number($("fa").value),n=$("fn").value.trim();
+  if(!d||!k||!(a>0)){$("msg").textContent="Tarikh, khanu ane rakam lakho.";return}
+  const x={d,k,a,n,p:pay};
+  if(!mcp){setPend(pend().concat([x]));$("msg").textContent="Google Sheet sathe jodan nathi. Entry phone ma rakhi che, jodan thata j sheet ma jashe.";return}
+  $("save").disabled=true;$("msg").textContent="Save thai rahyu che...";
+  try{
+    const r=await writeRow(x);
+    $("msg").innerHTML=`<span class="pos">✅ Sheet ma save thai gayu (line ${r}): ${esc(k)} ${inr(a)} (${esc(pay)})</span>`;
+    $("fa").value="";$("fn").value="";
+    await load();
+  }catch(e){setPend(pend().concat([x]));$("msg").textContent="Sheet ma save na thayu. Entry phone ma rakhi che, app fari kholsho tyare sheet ma jashe.";showErr(e)}
+  finally{$("save").disabled=false}
+});
+
+function setW(mode){
+  wMode=wMode===mode?"":mode;
+  document.querySelectorAll("[data-w]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===wMode));
+  $("wf").hidden=!wMode;$("wmsg").textContent="";
+  $("wfLab").textContent=wMode==="IN"?"⬇️ IN: wallet ma ketla mukya?":wMode==="OUT"?"⬆️ OUT: wallet mathi ketla vaparya?":"✏️ Opening: wallet ma atyare ketla che?";
+  if(wMode)setTimeout(()=>$("wa").focus(),30);
+}
+document.querySelectorAll("[data-w]").forEach(b=>b.addEventListener("click",()=>setW(b.dataset.w)));
+$("wf").addEventListener("submit",async ev=>{
+  ev.preventDefault();
+  const d=$("wd").value,a=Number($("wa").value),n=$("wn").value.trim();
+  if(!d||!wMode||!(a>=0)||$("wa").value===""){$("wmsg").textContent="Tarikh ane rakam lakho.";return}
+  const x={t:"W",d,k:wMode,a,n};
+  if(!mcp){setPend(pend().concat([x]));$("wmsg").textContent="Google Sheet sathe jodan nathi. Entry phone ma rakhi che.";return}
+  $("wsave").disabled=true;$("wmsg").textContent="Save thai rahyu che...";
+  try{const r=await writeRow(x);const k=wMode;$("wa").value="";$("wn").value="";wMode="";setW("");$("wf").hidden=true;
+    await load();$("wmsg").textContent="";
+    $("wBal").insertAdjacentHTML("afterend",`<span class="note" id="wOk" style="color:#8fe3a8;display:block">✅ ${esc(k)} ${inr(a)} sheet ma save thai gayu (line ${r})</span>`);
+    setTimeout(()=>{const o=$("wOk");if(o)o.remove()},6000);
+  }catch(e){setPend(pend().concat([x]));$("wmsg").textContent="Sheet ma save na thayu. Entry phone ma rakhi che, app fari kholsho tyare jashe.";showErr(e)}
+  finally{$("wsave").disabled=false}
+});
+const setPay=v=>{pay=v;try{localStorage.setItem("trkPay",v)}catch(e){}document.querySelectorAll(".pay button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===v))};
+document.querySelectorAll(".pay button").forEach(b=>b.addEventListener("click",()=>setPay(b.dataset.p)));
+setPay(pay);
+
+function go(p,focus){
+  page=p;try{localStorage.setItem("trkPage",p)}catch(e){}
+  document.querySelectorAll(".page").forEach(s=>s.hidden=s.id!=="p-"+p);
+  document.querySelectorAll("[data-go]").forEach(b=>{if(b.closest("nav,.topt"))b.toggleAttribute("aria-current",b.dataset.go===p);if(b.closest("nav,.topt")&&b.dataset.go===p)b.setAttribute("aria-current","page")});
+  window.scrollTo(0,0);
+  if(focus)setTimeout(()=>{$("f").scrollIntoView({block:"center"});$("fa").focus()},50);
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go,b.dataset.focus)));
+go(page);
+$("mon").addEventListener("change",()=>{cur=Number($("mon").value);render()});
+
+const API="https://script.google.com/macros/s/AKfycbyEDSAgBS5pLYVuF7DsIoG2wdVBtxisVMAtW54BPoWhaRDUUPg0VLbkxywSQcJKfQOvlg/exec";
+const PINK="yogeshPin";
+let pinWait=null;
+function askPin(msg){
+  if(pinWait)return pinWait;
+  pinWait=new Promise(res=>{
+    const o=document.createElement("div");
+    o.style.cssText="position:fixed;inset:0;background:#0d0e10;z-index:9999;display:grid;place-items:center;padding:20px";
+    o.innerHTML='<form style="background:#fff;border-radius:18px;padding:24px;max-width:340px;width:100%;text-align:center;font-family:Inter,system-ui,sans-serif"><div style="width:56px;height:56px;border-radius:14px;background:#e31b23;color:#fff;font:800 30px Inter,sans-serif;display:grid;place-items:center;margin:0 auto 10px">Y</div><h2 style="margin:0 0 6px;font:800 24px Inter,sans-serif">YOGESH</h2><p style="margin:0 0 14px;color:#5d646b">Tamaro PIN nakho</p><input type="password" inputmode="numeric" autocomplete="off" maxlength="12" style="width:100%;font-size:24px;text-align:center;padding:12px;border:1px solid #e3e6ea;border-radius:12px;letter-spacing:6px"><p class="pm" style="color:#e31b23;min-height:20px;margin:10px 0"></p><button style="width:100%;min-height:48px;border:0;border-radius:12px;background:#e31b23;color:#fff;font:700 17px Inter,sans-serif">Kholo</button></form>';
+    o.querySelector(".pm").textContent=msg||"";
+    const f=o.querySelector("form"),i=o.querySelector("input");
+    f.addEventListener("submit",ev=>{ev.preventDefault();const v=i.value.trim();if(!/^\d{6,12}$/.test(v)){o.querySelector(".pm").textContent="PIN 6 thi 12 aankda no che";return}
+      try{localStorage.setItem(PINK,v)}catch(e){}o.remove();pinWait=null;res()});
+    document.body.appendChild(o);setTimeout(()=>i.focus(),50);
+  });
+  return pinWait;
+}
+async function api(body){
+  for(let t=0;t<4;t++){
+    let pin=null;try{pin=localStorage.getItem(PINK)}catch(e){}
+    if(!pin){await askPin("");continue}
+    let j;
+    try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({},body,{k:pin}))});j=await r.json()}
+    catch(e){throw {message:"Internet ke Google sathe jodan nathi. Fari try karo."}}
+    if(j.err==="PIN"){try{localStorage.removeItem(PINK)}catch(e){}await askPin("PIN khoto che, fari nakho");continue}
+    if(j.err==="LOCK")throw {message:"Ghana khota PIN nakhaya: 1 kalak pachhi try karo"};
+    if(j.err==="NOPIN")throw {message:"Haji PIN set nathi: PC par Tracker sheet ma YOGESH APP menu thi PIN set karo"};
+    if(j.err)throw {message:j.err};
+    return j;
+  }
+  throw {message:"PIN vagar app nahi khule"};
+}
+const webMcp={callTool:async(server,tool,input)=>tool==="get_values"?{payload:{values:(await api({fn:"get",range:input.range})).values||[]}}:(await api({fn:"set",range:input.range,values:input.values}),{payload:{}})};
+api({fn:"ping"}).then(()=>webMcp).then(async x=>{mcp=x;const ok=await flush().catch(()=>0);if(ok)$("msg").textContent=ok+" baki entry sheet ma save thai gai";load()}).catch(showErr);
+}
+</script>
+</body>
+</html>
