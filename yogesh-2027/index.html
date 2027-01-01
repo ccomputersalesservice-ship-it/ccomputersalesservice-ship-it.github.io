@@ -28,6 +28,9 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
 .badge{width:46px;height:46px;border-radius:12px;background:var(--red);display:grid;place-items:center;font:800 26px "Inter Tight",sans-serif;color:#fff;flex:none}
 .brand h1{font-size:28px;letter-spacing:.5px}
 .brand small{display:block;opacity:.75;font-size:13px;margin-top:2px}
+.hact{display:flex;gap:8px;align-items:center}
+#refresh{background:var(--red);color:#fff;border:0;border-radius:10px;padding:8px 14px;min-height:44px;font-weight:700;cursor:pointer}
+#refresh[disabled]{opacity:.6}
 #mon{background:#fff;color:var(--ink);border:0;border-radius:10px;padding:8px 12px;min-height:44px;font-weight:600}
 main{padding:14px 0 20px}
 .page[hidden]{display:none}
@@ -119,7 +122,7 @@ nav.bottom button[aria-current=page]{background:var(--red);color:#fff}
 <body>
 <header><div class="wrap">
   <div class="brand"><div class="badge" aria-hidden="true">Y</div><div><h1>YOGESH</h1><small>C Computer · 2027 Tracker · Office, Ghar, Goals</small></div></div>
-  <select id="mon" aria-label="Mahino"></select>
+  <div class="hact"><button type="button" id="refresh" aria-label="Navi vigat lavo">⟳ Taju karo</button><select id="mon" aria-label="Mahino"></select></div>
 </div></header>
 
 <main class="wrap">
@@ -417,7 +420,10 @@ function fillK(){
 function markPick(){$("gPick").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===$("fk").value))}
 $("fk").addEventListener("change",markPick);
 
+let lastLoad=0,loading=false;
 async function load(){
+  if(loading)return;loading=true;lastLoad=Date.now();
+  const keepK=$("fk")?$("fk").value:"";
   try{
     const [b,s,k,e,x,w]=await Promise.all([get("'BUDGET ANE MAKAN'!A4:N51"),get("'MAHINA SUMMARY'!A5:O58"),get("'KHANA ANE BUDGET'!A5:O80"),get("ENTRY!A4:E"),get("'MAHINA SHEET EXPENSE'!A5:H").catch(()=>[]),get("WALLET!A4:D").catch(()=>[])]);
     W=(w||[]).filter(r=>r[0]&&r[1]);
@@ -427,9 +433,22 @@ async function load(){
     fillK();
     $("err").hidden=true;
     $("upd").textContent="Chhelle update: "+new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
+    if(keepK&&[...$("fk").options].some(o=>o.value===keepK)){$("fk").value=keepK;markPick()}
     render();
   }catch(e){showErr(e)}
+  finally{loading=false;lastLoad=Date.now()}
 }
+async function taju(){
+  const btn=$("refresh");if(loading||!mcp)return;
+  btn.disabled=true;btn.textContent="⟳ Taju thay che...";
+  try{const ok=await flush().catch(()=>0);if(ok)$("msg").textContent=ok+" baki entry sheet ma save thai gai";await load()}
+  finally{btn.disabled=false;btn.textContent="⟳ Taju karo"}
+}
+$("refresh").addEventListener("click",taju);
+function autoTaju(){if(document.visibilityState==="visible"&&mcp&&!loading&&Date.now()-lastLoad>30000&&!($("fa")&&$("fa").value))taju()}
+document.addEventListener("visibilitychange",autoTaju);
+window.addEventListener("pageshow",autoTaju);
+window.addEventListener("focus",autoTaju);
 
 const PQ="trkPending";
 const pend=()=>{try{return JSON.parse(localStorage.getItem(PQ)||"[]")}catch(e){return []}};
