@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<meta name="robots" content="noindex">
+<title>WhatsApp | C COMPUTER – The Computer House</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:"Noto Sans Gujarati",system-ui,sans-serif;background:linear-gradient(180deg,#071426,#0e2545);padding:20px;box-sizing:border-box}
+  .c{background:#fff;border-radius:24px;padding:24px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 50px #0008}
+  img{width:100%;max-width:300px;height:auto}
+  p{color:#475569;line-height:1.6}
+  a{display:block;margin-top:12px;padding:14px;border-radius:14px;background:#25d366;color:#fff;font-weight:800;text-decoration:none;font-size:17px}
+</style>
+</head>
+<body>
+<div class="c">
+  <img src="/images/logo-480.png" alt="C COMPUTER – The Computer House" width="480" height="160">
+  <p>WhatsApp ખૂલી રહ્યું છે...</p>
+  <a id="go" href="https://wa.me/918160088439">WhatsApp ખોલો</a>
+</div>
+<script>
+(function(){
+  var place = {google:"Google", gmb:"Google", insta:"Instagram", instagram:"Instagram", fb:"Facebook", facebook:"Facebook", metaad:"Facebook/Instagram જાહેરાત", website:"વેબસાઇટ"};
+  var s = (new URLSearchParams(location.search).get("s") || "website").toLowerCase();
+  var where = place[s] || place.website;
+  var text = "નમસ્તે, મેં તમારી દુકાન " + where + " પર જોઈ. મને માહિતી જોઈએ છે.";
+  var url = "https://wa.me/918160088439?text=" + encodeURIComponent(text);
+  document.getElementById("go").href = url;
+  location.replace(url);
+})();
+</script>
+</body>
+</html>
