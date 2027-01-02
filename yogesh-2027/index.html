@@ -421,20 +421,39 @@ function markPick(){$("gPick").querySelectorAll("button").forEach(b=>b.setAttrib
 $("fk").addEventListener("change",markPick);
 
 let lastLoad=0,loading=false;
+const RANGES=["'BUDGET ANE MAKAN'!A4:N51","'MAHINA SUMMARY'!A5:O58","'KHANA ANE BUDGET'!A5:O80","ENTRY!A4:E","'MAHINA SHEET EXPENSE'!A5:H","WALLET!A4:D"];
+const CK="yogeshCache2027";
+const hhmm=d=>new Date(d).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
+function applyData(v){
+  const [b,s,k,e,x,w]=v;
+  W=(w||[]).filter(r=>r[0]&&r[1]);
+  B=b||[];S=s||[];E=e||[];K=(k||[]).filter(r=>r[0]);
+  X=(x||[]).filter(r=>r[0]&&r[6]);
+  XP=(x||[]).filter(r=>r[0]&&r[7]==="Ghar");
+  const keepK=$("fk")?$("fk").value:"";
+  fillK();
+  if(keepK&&[...$("fk").options].some(o=>o.value===keepK)){$("fk").value=keepK;markPick()}
+  render();
+}
+function showCache(){
+  try{const c=JSON.parse(localStorage.getItem(CK)||"null");if(!c||!Array.isArray(c.v))return false;
+    applyData(c.v);$("upd").textContent="Chhelli vigat "+hhmm(c.t)+" ni · navi vigat aave che...";return true}catch(e){return false}
+}
+async function getAll(){
+  if(typeof self.getMany==="function"){
+    const res=await self.getMany(RANGES);
+    return res.map((r,i)=>{if(r&&r.e){if(i>=4)return [];throw {message:r.e}}return r?r.v:[]});
+  }
+  return Promise.all(RANGES.map((r,i)=>i>=4?get(r).catch(()=>[]):get(r)));
+}
 async function load(){
   if(loading)return;loading=true;lastLoad=Date.now();
-  const keepK=$("fk")?$("fk").value:"";
   try{
-    const [b,s,k,e,x,w]=await Promise.all([get("'BUDGET ANE MAKAN'!A4:N51"),get("'MAHINA SUMMARY'!A5:O58"),get("'KHANA ANE BUDGET'!A5:O80"),get("ENTRY!A4:E"),get("'MAHINA SHEET EXPENSE'!A5:H").catch(()=>[]),get("WALLET!A4:D").catch(()=>[])]);
-    W=(w||[]).filter(r=>r[0]&&r[1]);
-    B=b;S=s;E=e;K=k.filter(r=>r[0]);
-    X=(x||[]).filter(r=>r[0]&&r[6]);
-    XP=(x||[]).filter(r=>r[0]&&r[7]==="Ghar");
-    fillK();
+    const v=await getAll();
+    applyData(v);
+    try{localStorage.setItem(CK,JSON.stringify({t:Date.now(),v}))}catch(e){}
     $("err").hidden=true;
-    $("upd").textContent="Chhelle update: "+new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
-    if(keepK&&[...$("fk").options].some(o=>o.value===keepK)){$("fk").value=keepK;markPick()}
-    render();
+    $("upd").textContent="Chhelle update: "+hhmm(Date.now());
   }catch(e){showErr(e)}
   finally{loading=false;lastLoad=Date.now()}
 }
@@ -557,7 +576,12 @@ async function api(body){
   throw {message:"PIN vagar app nahi khule"};
 }
 const webMcp={callTool:async(server,tool,input)=>tool==="get_values"?{payload:{values:(await api({fn:"get",range:input.range})).values||[]}}:(await api({fn:"set",range:input.range,values:input.values}),{payload:{}})};
-api({fn:"ping"}).then(()=>webMcp).then(async x=>{mcp=x;const ok=await flush().catch(()=>0);if(ok)$("msg").textContent=ok+" baki entry sheet ma save thai gai";load()}).catch(showErr);
+self.getMany=async rs=>{
+  try{const j=await api({fn:"all",ranges:rs});if(Array.isArray(j.all))return j.all}catch(e){if(!(e&&e.message==="Khoti request"))throw e}
+  return Promise.all(rs.map(r=>api({fn:"get",range:r}).then(j=>({v:j.values||[]}),e=>({e:String(e&&e.message||e)}))));
+};
+try{showCache()}catch(e){}
+Promise.resolve(webMcp).then(async x=>{mcp=x;const ok=await flush().catch(()=>0);if(ok)$("msg").textContent=ok+" baki entry sheet ma save thai gai";load()}).catch(showErr);
 }
 </script>
 </body>
