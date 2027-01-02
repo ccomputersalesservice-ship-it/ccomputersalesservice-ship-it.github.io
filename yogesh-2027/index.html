@@ -51,6 +51,8 @@ main{padding:14px 0 20px}
 .rowi b{font-family:"Inter Tight",sans-serif;font-size:19px;white-space:nowrap}
 .rowi small{display:block;color:var(--mute);font-size:12.5px}
 .pos{color:var(--green)}.neg{color:var(--red)}
+.okbox{background:#e6f6ea;color:#11692e;border:2px solid #1f9d4a;border-radius:12px;padding:12px 14px;font-size:17px;font-weight:700;margin-top:10px;line-height:1.35}
+.errbox{background:#fdecec;color:#b71c1c;border:2px solid #e53935;border-radius:12px;padding:12px 14px;font-size:16px;font-weight:700;margin-top:10px;line-height:1.35}
 .band{background:var(--red);color:#fff;border-radius:14px 14px 0 0;padding:12px 16px;display:flex;align-items:center;gap:10px;justify-content:space-between}
 .band.dark{background:#0d0e10}
 .band h2{font-size:20px}
@@ -209,6 +211,7 @@ nav.bottom button[aria-current=page]{background:var(--red);color:#fff}
           <button id="wsave" type="submit">💾 SAVE</button>
           <div id="wmsg" role="status" style="font-weight:600"></div>
         </form>
+        <div id="wstat" role="status"></div>
       </div>
       <div class="tbl" style="margin-top:10px"><table><thead><tr><th>Tarikh</th><th>Wallet</th><th class="n">Rakam</th></tr></thead><tbody id="wRows"></tbody></table></div>
     </div>
@@ -484,6 +487,10 @@ async function writeRow(x){
   }
   throw {message:"Sheet ma entry dekhati nathi"};
 }
+const okBox=(el,t)=>{el.innerHTML='<div class="okbox">✅ Successfully save thai gayu<br>'+esc(t)+'</div>'};
+const errBox=(el,t)=>{el.innerHTML='<div class="errbox">❌ '+esc(t)+'</div>'};
+const withTO=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({to:1,message:"Jodan dhimu che"}),ms))]);
+const TOMSG="Jodan bahu dhimu che. Entry kadach save thai gai hoy, etle fari SAVE na dabavsho. Thodi var pachhi upar \"Taju karo\" dabavi ne list ma joi lo.";
 async function flush(){
   const q=pend();if(!q.length||!mcp)return 0;
   const left=[];let ok=0;
@@ -496,20 +503,20 @@ $("f").addEventListener("submit",async ev=>{
   if(!d||!k||!(a>0)){$("msg").textContent="Tarikh, khanu ane rakam lakho.";return}
   const x={d,k,a,n,p:pay};
   if(!mcp){setPend(pend().concat([x]));$("msg").textContent="Google Sheet sathe jodan nathi. Entry phone ma rakhi che, jodan thata j sheet ma jashe.";return}
-  $("save").disabled=true;$("msg").textContent="Save thai rahyu che...";
+  const sb=$("save"),st=sb.textContent;sb.disabled=true;sb.textContent="⏳ Save thai rahyu che...";$("msg").textContent="Save thai rahyu che...";
   try{
-    const r=await writeRow(x);
-    $("msg").innerHTML=`<span class="pos">✅ Sheet ma save thai gayu (line ${r}): ${esc(k)} ${inr(a)} (${esc(pay)})</span>`;
+    await withTO(writeRow(x),40000);
+    okBox($("msg"),k+" "+inr(a)+" ("+pay+")"+(n?" · "+n:""));
     $("fa").value="";$("fn").value="";
-    await load();
-  }catch(e){setPend(pend().concat([x]));$("msg").textContent="Sheet ma save na thayu. Entry phone ma rakhi che, app fari kholsho tyare sheet ma jashe.";showErr(e)}
-  finally{$("save").disabled=false}
+    load();
+  }catch(e){if(e&&e.to)errBox($("msg"),TOMSG);else{setPend(pend().concat([x]));errBox($("msg"),"Sheet ma save na thayu. Entry phone ma rakhi che, app fari kholsho tyare sheet ma jashe.")}}
+  finally{sb.disabled=false;sb.textContent=st}
 });
 
 function setW(mode){
   wMode=wMode===mode?"":mode;
   document.querySelectorAll("[data-w]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===wMode));
-  $("wf").hidden=!wMode;$("wmsg").textContent="";
+  $("wf").hidden=!wMode;$("wmsg").textContent="";if(wMode)$("wstat").innerHTML="";
   $("wfLab").textContent=wMode==="IN"?"⬇️ IN: wallet ma ketla mukya?":wMode==="OUT"?"⬆️ OUT: wallet mathi ketla vaparya?":"✏️ Opening: wallet ma atyare ketla che?";
   if(wMode)setTimeout(()=>$("wa").focus(),30);
 }
@@ -520,13 +527,12 @@ $("wf").addEventListener("submit",async ev=>{
   if(!d||!wMode||!(a>=0)||$("wa").value===""){$("wmsg").textContent="Tarikh ane rakam lakho.";return}
   const x={t:"W",d,k:wMode,a,n};
   if(!mcp){setPend(pend().concat([x]));$("wmsg").textContent="Google Sheet sathe jodan nathi. Entry phone ma rakhi che.";return}
-  $("wsave").disabled=true;$("wmsg").textContent="Save thai rahyu che...";
-  try{const r=await writeRow(x);const k=wMode;$("wa").value="";$("wn").value="";wMode="";setW("");$("wf").hidden=true;
-    await load();$("wmsg").textContent="";
-    $("wBal").insertAdjacentHTML("afterend",`<span class="note" id="wOk" style="color:#8fe3a8;display:block">✅ ${esc(k)} ${inr(a)} sheet ma save thai gayu (line ${r})</span>`);
-    setTimeout(()=>{const o=$("wOk");if(o)o.remove()},6000);
-  }catch(e){setPend(pend().concat([x]));$("wmsg").textContent="Sheet ma save na thayu. Entry phone ma rakhi che, app fari kholsho tyare jashe.";showErr(e)}
-  finally{$("wsave").disabled=false}
+  const sb=$("wsave"),st=sb.textContent;sb.disabled=true;sb.textContent="⏳ Save thai rahyu che...";$("wmsg").textContent="Save thai rahyu che...";$("wstat").innerHTML="";
+  try{await withTO(writeRow(x),40000);const k=wMode;$("wa").value="";$("wn").value="";wMode="";setW("");$("wf").hidden=true;
+    okBox($("wstat"),"Wallet "+k+" "+inr(a)+(n?" · "+n:""));
+    load();
+  }catch(e){if(e&&e.to)errBox($("wmsg"),TOMSG);else{setPend(pend().concat([x]));errBox($("wmsg"),"Sheet ma save na thayu. Entry phone ma rakhi che, app fari kholsho tyare jashe.")}}
+  finally{sb.disabled=false;sb.textContent=st}
 });
 const setPay=v=>{pay=v;try{localStorage.setItem("trkPay",v)}catch(e){}document.querySelectorAll(".pay button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===v))};
 document.querySelectorAll(".pay button").forEach(b=>b.addEventListener("click",()=>setPay(b.dataset.p)));
